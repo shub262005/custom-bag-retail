@@ -43,7 +43,7 @@ export const Header: React.FC<HeaderProps> = ({ isSidebarCollapsed }) => {
   return (
     <header
       className={`fixed top-0 right-0 z-20 h-14 bg-white/95 backdrop-blur-sm border-t-2 border-t-accent-400 border-b border-b-slate-200 flex items-center justify-between gap-2 px-3 sm:px-6 transition-all duration-200 ease-in-out ${
-        isSidebarCollapsed ? 'left-16' : 'left-60'
+        isSidebarCollapsed ? 'left-16' : 'left-64'
       }`}
     >
       {/* Current Page Indicator / Breadcrumb Area */}
