@@ -20,16 +20,16 @@ export const StatCard: React.FC<StatCardProps> = ({
   trend,
 }) => {
   return (
-    <Card className="p-5">
-      <div className="flex items-start justify-between">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+    <Card className="p-5 transition-colors hover:border-slate-300/90">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-xs font-medium text-slate-500">
             {title}
           </p>
-          <h4 className="text-2xl font-bold text-slate-900 mt-1">{value}</h4>
+          <h4 className="text-2xl font-semibold tabular-nums tracking-tight text-slate-900 mt-1.5">{value}</h4>
         </div>
         {icon && (
-          <div className="p-2.5 bg-slate-100 text-slate-600 rounded-lg shrink-0">
+          <div className="p-2.5 bg-slate-50 border border-slate-200/70 text-slate-600 rounded-xl shrink-0">
             {icon}
           </div>
         )}

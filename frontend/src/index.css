@@ -2,7 +2,8 @@
 
 /* Roopam: burgundy leather, brass details and warm paper surfaces. */
 @theme {
-  --font-display: Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
   --color-brand-50: #fcf5f3;
   --color-brand-100: #f7e8e5;
   --color-brand-200: #ecd0ca;
@@ -10,10 +11,10 @@
   --color-brand-400: #bf7772;
   --color-brand-500: #a64f52;
   --color-brand-600: #873d46;
-  --color-brand-700: #6f2d3b;
-  --color-brand-800: #592535;
-  --color-brand-900: #43202c;
-  --color-brand-950: #29131c;
+  --color-brand-700: #7b2d3b;
+  --color-brand-800: #5f202c;
+  --color-brand-900: #461620;
+  --color-brand-950: #290a12;
 
   /* Existing primary-color utilities share the brand palette. */
   --color-blue-50: var(--color-brand-50);
@@ -39,51 +40,54 @@
   --color-rose-900: var(--color-brand-900);
   --color-rose-950: var(--color-brand-950);
 
-  --color-accent-50: #fbf7ec;
-  --color-accent-100: #f5eacb;
-  --color-accent-200: #e9d498;
-  --color-accent-300: #d9b86c;
-  --color-accent-400: #c49d4f;
-  --color-accent-500: #aa8035;
-  --color-accent-600: #8a6327;
-  --color-accent-700: #6d4a23;
-  --color-accent-800: #583c23;
-  --color-accent-900: #493322;
-  --color-accent-950: #2c1d11;
+  --color-accent-50: #fbf8f0;
+  --color-accent-100: #f5edd8;
+  --color-accent-200: #ebd9af;
+  --color-accent-300: #dec17e;
+  --color-accent-400: #cca553;
+  --color-accent-500: #b88f3b;
+  --color-accent-600: #99712c;
+  --color-accent-700: #7a5423;
+  --color-accent-800: #624320;
+  --color-accent-900: #50371c;
+  --color-accent-950: #2e1d0d;
 
-  --color-slate-50: #f7f4ef;
-  --color-slate-100: #efeae3;
-  --color-slate-200: #e2dbd1;
-  --color-slate-300: #c9beb2;
-  --color-slate-400: #a39486;
-  --color-slate-500: #786b61;
-  --color-slate-600: #62564f;
-  --color-slate-700: #4c423c;
-  --color-slate-800: #362e2a;
-  --color-slate-900: #251f1c;
-  --color-slate-950: #191512;
+  --color-slate-50: #faf7f2;
+  --color-slate-100: #f2ece3;
+  --color-slate-200: #e5ded2;
+  --color-slate-300: #d2c8ba;
+  --color-slate-400: #aba090;
+  --color-slate-500: #7e7365;
+  --color-slate-600: #655b4f;
+  --color-slate-700: #4e453b;
+  --color-slate-800: #383029;
+  --color-slate-900: #241f1a;
+  --color-slate-950: #171310;
 
-  --color-sidebar: #171115;
-  --color-sidebar-text: #f3ecee;
-  --color-sidebar-muted: #a38f97;
-  --color-sidebar-hover: #261b23;
-  --color-sidebar-active: #e5b369;
-  --color-sidebar-line: #2b1e28;
+  --color-sidebar: #f5f1ea;
+  --color-sidebar-text: #23191d;
+  --color-sidebar-muted: #6e5f64;
+  --color-sidebar-hover: #ebe4da;
+  --color-sidebar-active: #7b2d3b;
+  --color-sidebar-line: #e2d9cd;
 }
 
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-800 antialiased font-sans m-0 p-0;
+    @apply bg-slate-50 text-slate-800 antialiased m-0 p-0;
+    font-family: var(--font-sans);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
-  h1 {
+  h1,
+  h2,
+  h3 {
     font-family: var(--font-display);
   }
 
   ::selection {
-    color: #43202c;
-    background: #e9d498;
+    color: #ffffff;
+    background: #7b2d3b;
   }
 
   /* Custom subtle scrollbars for compact business tables */
@@ -91,34 +95,41 @@
     width: 6px;
     height: 6px;
   }
+
   ::-webkit-scrollbar-track {
-    background: #f1f5f9;
+    background: #f5f1ea;
   }
+
   ::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
+    background: #d2c8ba;
     border-radius: 3px;
   }
+
   ::-webkit-scrollbar-thumb:hover {
-    background: #94a3b8;
+    background: #aba090;
   }
 }
 
 .sidebar-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+  scrollbar-color: rgba(110, 95, 100, 0.25) transparent;
 }
+
 .sidebar-scroll::-webkit-scrollbar {
   width: 4px;
 }
+
 .sidebar-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
+
 .sidebar-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 4px;
+  background: rgba(110, 95, 100, 0.25);
+  border-radius: 9999px;
 }
+
 .sidebar-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(110, 95, 100, 0.4);
 }
 
 @layer components {
@@ -132,6 +143,7 @@
   from {
     transform: translateX(0);
   }
+
   to {
     transform: translateX(-50%);
   }

@@ -5,7 +5,7 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {}
 export const Card: React.FC<CardProps> = ({ children, className = '', ...props }) => {
   return (
     <div
-      className={`bg-white border border-slate-200 rounded-lg shadow-sm overflow-hidden ${className}`}
+      className={`bg-white border border-slate-200/90 rounded-xl shadow-2xs overflow-hidden ${className}`}
       {...props}
     >
       {children}
@@ -20,7 +20,7 @@ export const CardHeader: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
 }) => {
   return (
     <div
-      className={`px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-4 ${className}`}
+      className={`px-5 py-4 border-b border-slate-200/80 flex items-center justify-between gap-4 ${className}`}
       {...props}
     >
       {children}
@@ -71,7 +71,7 @@ export const CardFooter: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
 }) => {
   return (
     <div
-      className={`px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-3 ${className}`}
+      className={`px-5 py-3.5 bg-slate-50/70 border-t border-slate-200/80 flex items-center justify-end gap-3 ${className}`}
       {...props}
     >
       {children}

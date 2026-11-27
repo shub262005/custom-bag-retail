@@ -26,15 +26,15 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      'inline-flex items-center justify-center font-medium rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed select-none'
+      'inline-flex items-center justify-center font-medium rounded-lg transition-all duration-150 active:translate-y-px focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:translate-y-0 select-none'
 
     const variantStyles = {
-      primary: 'bg-blue-600 hover:bg-blue-700 text-white focus:ring-blue-500 shadow-sm',
+      primary: 'bg-brand-700 hover:bg-brand-800 text-white focus:ring-brand-500 shadow-2xs',
       secondary:
-        'bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 focus:ring-slate-400 shadow-sm',
-      danger: 'bg-red-600 hover:bg-red-700 text-white focus:ring-red-500 shadow-sm',
+        'bg-white border border-slate-300/90 text-slate-700 hover:bg-slate-50 hover:border-slate-300 focus:ring-slate-400 shadow-2xs',
+      danger: 'bg-red-600 hover:bg-red-700 text-white focus:ring-red-500 shadow-2xs',
       outline:
-        'border border-blue-600 text-blue-600 hover:bg-blue-50 focus:ring-blue-500 bg-transparent',
+        'border border-brand-600 text-brand-700 hover:bg-brand-50 focus:ring-brand-500 bg-transparent',
       ghost: 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus:ring-slate-400 bg-transparent',
     }
 

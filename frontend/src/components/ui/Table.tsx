@@ -6,7 +6,7 @@ export const Table: React.FC<React.TableHTMLAttributes<HTMLTableElement>> = ({
   ...props
 }) => {
   return (
-    <div className="w-full overflow-x-auto border border-slate-200 rounded-lg bg-white shadow-sm">
+    <div className="w-full overflow-x-auto border border-slate-200/90 rounded-xl bg-white shadow-2xs">
       <table className={`w-full text-left text-sm text-slate-700 border-collapse ${className}`} {...props}>
         {children}
       </table>
@@ -20,7 +20,7 @@ export const TableHeader: React.FC<React.HTMLAttributes<HTMLTableSectionElement>
   ...props
 }) => {
   return (
-    <thead className={`bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase tracking-wider ${className}`} {...props}>
+    <thead className={`bg-slate-50/90 border-b border-slate-200/80 text-[11px] font-semibold text-slate-500 uppercase tracking-wider ${className}`} {...props}>
       {children}
     </thead>
   )
@@ -40,7 +40,7 @@ export const TableRow: React.FC<React.HTMLAttributes<HTMLTableRowElement>> = ({
   ...props
 }) => {
   return (
-    <tr className={`hover:bg-slate-50/70 transition-colors ${className}`} {...props}>
+    <tr className={`hover:bg-brand-50/35 transition-colors ${className}`} {...props}>
       {children}
     </tr>
   )
@@ -64,7 +64,7 @@ export const TableCell: React.FC<React.TdHTMLAttributes<HTMLTableCellElement>> =
   ...props
 }) => {
   return (
-    <td className={`px-4 py-3 text-slate-700 ${className}`} {...props}>
+    <td className={`px-4 py-3 text-slate-700 tabular-nums ${className}`} {...props}>
       {children}
     </td>
   )

@@ -78,11 +78,22 @@ const Trend = ({ rows, interval }: { rows: TrendRow[]; interval: TrendInterval }
   const max = Math.max(...rows.map((r) => r.totalSalesAmount), 1)
   const points = rows.map((r, i) => ({ ...r, x: left + (rows.length === 1 ? cw / 2 : i / (rows.length - 1) * cw), y: top + ch - r.totalSalesAmount / max * ch }))
   const every = Math.max(1, Math.ceil(rows.length / 6))
+  const baseline = top + ch
+  const areaPoints = points.length > 1
+    ? `${points[0].x},${baseline} ${points.map((p) => `${p.x},${p.y}`).join(' ')} ${points[points.length - 1].x},${baseline}`
+    : ''
   return <div className="overflow-x-auto" role="img" aria-label={`Completed sales by ${interval} line chart`}>
     <svg viewBox={`0 0 ${w} ${h}`} className="w-full min-w-150" aria-hidden="true">
-      {[0, .25, .5, .75, 1].map((r) => { const y = top + ch - r * ch; return <g key={r}><line x1={left} x2={702} y1={y} y2={y} stroke="#e2e8f0"/><text x={52} y={y + 4} textAnchor="end" className="fill-slate-500 text-[10px]">{formatINR(max * r).replace('.00', '')}</text></g> })}
-      <polyline points={points.map((p) => `${p.x},${p.y}`).join(' ')} fill="none" stroke="#2563eb" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round"/>
-      {points.map((p, i) => <g key={p.key}><circle cx={p.x} cy={p.y} r="4" fill="white" stroke="#2563eb" strokeWidth="2"><title>{p.title}: {formatINR(p.totalSalesAmount)}</title></circle>{(i % every === 0 || i === points.length - 1) && <text x={p.x} y={170} textAnchor="middle" className="fill-slate-500 text-[10px]">{p.label}</text>}</g>)}
+      <defs>
+        <linearGradient id="salesTrendFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#7b2d3b" stopOpacity="0.14" />
+          <stop offset="100%" stopColor="#7b2d3b" stopOpacity="0.01" />
+        </linearGradient>
+      </defs>
+      {[0, .25, .5, .75, 1].map((r) => { const y = top + ch - r * ch; return <g key={r}><line x1={left} x2={702} y1={y} y2={y} stroke="#e5ded2"/><text x={52} y={y + 4} textAnchor="end" className="fill-slate-500 text-[10px] tabular-nums">{formatINR(max * r).replace('.00', '')}</text></g> })}
+      {areaPoints && <polygon points={areaPoints} fill="url(#salesTrendFill)" />}
+      <polyline points={points.map((p) => `${p.x},${p.y}`).join(' ')} fill="none" stroke="#7b2d3b" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round"/>
+      {points.map((p, i) => <g key={p.key}><circle cx={p.x} cy={p.y} r="3.5" fill="white" stroke="#7b2d3b" strokeWidth="2"><title>{p.title}: {formatINR(p.totalSalesAmount)}</title></circle>{(i % every === 0 || i === points.length - 1) && <text x={p.x} y={170} textAnchor="middle" className="fill-slate-500 text-[10px]">{p.label}</text>}</g>)}
     </svg>
   </div>
 }
@@ -114,19 +125,19 @@ export const DashboardView: React.FC = () => {
     <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
       <PageHeader title="Business Dashboard" description={`Owner overview for ${periodLabels[period]} · ${periodText}`} breadcrumbs={[{ label: 'Home', href: '/dashboard' }, { label: 'Dashboard' }]}/>
       <div className="flex flex-wrap items-center gap-2 self-start">
-        <div className="flex items-center gap-1 rounded-lg border border-slate-200 bg-white p-1 shadow-2xs"><Calendar className="ml-2 h-4 w-4 text-slate-400"/>{(Object.keys(periodLabels) as Period[]).map((p) => <button key={p} type="button" onClick={() => setPeriod(p)} className={`rounded-md px-3 py-1.5 text-xs font-medium ${period === p ? 'bg-blue-600 text-white' : 'text-slate-600 hover:bg-slate-100'}`}>{periodLabels[p]}</button>)}</div>
+        <div className="flex items-center gap-1 rounded-xl border border-slate-200/90 bg-white p-1 shadow-2xs"><Calendar className="ml-2 h-4 w-4 text-slate-400"/>{(Object.keys(periodLabels) as Period[]).map((p) => <button key={p} type="button" onClick={() => setPeriod(p)} className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${period === p ? 'bg-brand-700 text-white shadow-2xs' : 'text-slate-600 hover:bg-slate-100'}`}>{periodLabels[p]}</button>)}</div>
         <Button size="sm" variant="secondary" onClick={refresh} isLoading={queries.some((q) => q.isFetching)} leftIcon={<RefreshCw className="h-3.5 w-3.5"/>}>Refresh</Button>
       </div>
     </div>
 
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white p-3.5 shadow-2xs"><span className="text-xs font-medium uppercase tracking-wider text-slate-500">Quick Actions</span><div className="flex flex-wrap gap-2"><Link to="/sales/pos"><Button size="sm" leftIcon={<CreditCard className="h-3.5 w-3.5"/>}>New Sale (POS)</Button></Link><Link to="/purchases/new"><Button size="sm" variant="secondary" leftIcon={<Receipt className="h-3.5 w-3.5"/>}>New Purchase</Button></Link><Link to="/inventory"><Button size="sm" variant="secondary" leftIcon={<Package className="h-3.5 w-3.5"/>}>Stock Overview</Button></Link></div></div>
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-white px-4 py-3 shadow-2xs"><span className="text-xs font-semibold text-slate-600">Quick Actions</span><div className="flex flex-wrap gap-2"><Link to="/sales/pos"><Button size="sm" leftIcon={<CreditCard className="h-3.5 w-3.5"/>}>New Sale (POS)</Button></Link><Link to="/purchases/new"><Button size="sm" variant="secondary" leftIcon={<Receipt className="h-3.5 w-3.5"/>}>New Purchase</Button></Link><Link to="/inventory"><Button size="sm" variant="secondary" leftIcon={<Package className="h-3.5 w-3.5"/>}>Stock Overview</Button></Link></div></div>
 
     <section aria-label="Key performance indicators">
-      {sales.isPending || cancelled.isPending ? <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">{[1,2,3,4].map((n) => <Skeleton key={n} className="h-32 rounded-lg"/>)}</div> : sales.isError || cancelled.isError ? <ErrorAlert message={getErrorMessage(sales.error ?? cancelled.error)} onRetry={() => { void sales.refetch(); void cancelled.refetch() }}/> : <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard title="Total Sales" value={formatINR(sales.data?.totalSalesAmount)} subtitle="Completed sales only" icon={<IndianRupee className="h-5 w-5 text-emerald-600"/>}/>
-        <StatCard title="Completed Orders" value={sales.data?.totalSalesCount ?? 0} subtitle={periodText} icon={<ShoppingCart className="h-5 w-5 text-blue-600"/>}/>
-        <StatCard title="Average Order Value" value={formatINR(average)} subtitle="Sales ÷ completed orders" icon={<Receipt className="h-5 w-5 text-violet-600"/>}/>
-        <StatCard title="Cancelled Sales" value={cancelled.data?.length ?? 0} subtitle={`${formatINR(cancelledAmount)} cancelled total`} icon={<XCircle className="h-5 w-5 text-red-600"/>}/>
+      {sales.isPending || cancelled.isPending ? <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">{[1,2,3,4].map((n) => <Skeleton key={n} className="h-32 rounded-xl"/>)}</div> : sales.isError || cancelled.isError ? <ErrorAlert message={getErrorMessage(sales.error ?? cancelled.error)} onRetry={() => { void sales.refetch(); void cancelled.refetch() }}/> : <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <StatCard title="Total Sales" value={formatINR(sales.data?.totalSalesAmount)} subtitle="Completed sales only" icon={<IndianRupee className="h-5 w-5 text-emerald-700"/>}/>
+        <StatCard title="Completed Orders" value={sales.data?.totalSalesCount ?? 0} subtitle={periodText} icon={<ShoppingCart className="h-5 w-5 text-brand-700"/>}/>
+        <StatCard title="Average Order Value" value={formatINR(average)} subtitle="Sales ÷ completed orders" icon={<Receipt className="h-5 w-5 text-accent-700"/>}/>
+        <StatCard title="Cancelled Sales" value={cancelled.data?.length ?? 0} subtitle={`${formatINR(cancelledAmount)} cancelled total`} icon={<XCircle className="h-5 w-5 text-rose-700"/>}/>
       </div>}
     </section>
 

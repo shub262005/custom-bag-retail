@@ -30,7 +30,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
               <React.Fragment key={index}>
                 {index > 0 && <ChevronRight className="w-3 h-3 text-slate-400 shrink-0" />}
                 {item.href && !isLast ? (
-                  <Link to={item.href} className="hover:text-blue-600 transition-colors">
+                  <Link to={item.href} className="hover:text-brand-700 transition-colors">
                     {item.label}
                   </Link>
                 ) : (
@@ -44,7 +44,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
 
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">{title}</h1>
+          <h1 className="text-2xl sm:text-[26px] font-semibold text-slate-900 tracking-tight">{title}</h1>
           {description && <p className="max-w-3xl text-sm leading-6 text-slate-500 mt-1">{description}</p>}
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2.5 shrink-0">{actions}</div>}

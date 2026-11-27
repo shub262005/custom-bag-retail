@@ -79,7 +79,7 @@ export function CustomerHomePage() {
 
   return (
     <>
-      <section id="visit" className="relative scroll-mt-24 border-b border-slate-200 bg-slate-50 py-12 text-slate-900 sm:py-16" aria-labelledby="owner-intro-title">
+      <section id="visit" className="relative scroll-mt-24 border-b border-slate-200 bg-slate-50 bg-[radial-gradient(ellipse_at_top_right,rgba(123,45,59,0.06),transparent_60%)] py-12 text-slate-900 sm:py-16" aria-labelledby="owner-intro-title">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div>
             <p className="text-xs font-semibold text-brand-700">In-Store Discovery</p>
@@ -92,7 +92,7 @@ export function CustomerHomePage() {
             </p>
 
             <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              <div className="flex gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-2xs">
+              <div className="flex gap-3 rounded-xl border border-slate-200/90 bg-white p-4 shadow-2xs transition-colors hover:border-brand-200">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
                   <MapPin className="h-4 w-4" aria-hidden="true" />
                 </span>
@@ -128,7 +128,7 @@ export function CustomerHomePage() {
                 </div>
               </div>
 
-              <div className="flex gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-2xs">
+              <div className="flex gap-3 rounded-xl border border-slate-200/90 bg-white p-4 shadow-2xs transition-colors hover:border-brand-200">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
                   <Phone className="h-4 w-4" aria-hidden="true" />
                 </span>
@@ -144,7 +144,7 @@ export function CustomerHomePage() {
                 </div>
               </div>
 
-              <div className="flex gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-2xs sm:col-span-2 lg:col-span-1">
+              <div className="flex gap-3 rounded-xl border border-slate-200/90 bg-white p-4 shadow-2xs transition-colors hover:border-brand-200 sm:col-span-2 lg:col-span-1">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
                   <Clock className="h-4 w-4" aria-hidden="true" />
                 </span>
@@ -156,7 +156,7 @@ export function CustomerHomePage() {
             </div>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <DesignLink className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-medium text-white shadow-xs hover:bg-brand-700 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <DesignLink className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-700 px-5 py-2.5 text-sm font-medium text-white shadow-xs hover:bg-brand-800 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500">
                 Design Your Bag <ArrowRight className="h-4 w-4" />
               </DesignLink>
             </div>
@@ -240,7 +240,7 @@ export function CustomerHomePage() {
             {categoriesQuery.isError && <DataMessage>Category information is temporarily unavailable.</DataMessage>}
             {categoriesQuery.data?.length === 0 && <DataMessage>No active storefront categories are currently listed.</DataMessage>}
             {categoriesQuery.data?.map(category => (
-              <span key={category.id} className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-2xs">
+              <span key={category.id} className="rounded-xl border border-slate-200/90 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-2xs transition-colors hover:border-brand-200 hover:text-brand-800">
                 {category.name}
               </span>
             ))}
