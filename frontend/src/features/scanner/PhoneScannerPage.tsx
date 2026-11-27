@@ -104,7 +104,7 @@ export function PhoneScannerPage() {
     {!session ? <><p className="text-sm">On your PC, open Add/Edit Product, Sales or Purchases and choose Connect phone scanner. Scan the pairing QR with this phone’s Camera app.</p>
       {pairing.id && pairing.token && <Button className="w-full" isLoading={busy} onClick={() => void pair()}>Pair phone with PC form</Button>}</>
       : <><p role="status" className={`rounded-lg p-3 text-sm ${ready ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-900'}`}>{pending ? 'Waiting for PC confirmation. Keep this page open…' : ready ? 'PC connected · ready to scan' : 'PC paused. Complete the current form on the PC, or check its connection.'}</p>
-        <p role="status" className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-sm font-semibold">Scanning for: {destination?.label ?? 'Waiting for PC destination…'}</p>
+        <p role="status" className="rounded-lg border border-brand-200 bg-brand-50 p-3 text-sm font-semibold">Scanning for: {destination?.label ?? 'Waiting for PC destination…'}</p>
         <Button className="w-full" disabled={!ready || !!pending} onClick={() => { setError(''); setNotice(''); setCamera(value => !value) }}>{camera ? 'Stop camera' : hasScanned ? 'Scan next product' : 'Scan product'}</Button>
         {hasScanned && !pending && <p className="text-sm text-slate-600">Keep this page open; your phone stays paired. When registering products, choose Save &amp; Add Another on the PC, then tap Scan next product here.</p>}
         {camera && ready && !pending && <CameraScanner onScan={send} onError={message => { setCamera(false); setError(message) }} />}

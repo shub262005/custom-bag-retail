@@ -13,7 +13,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 @Transactional
@@ -104,8 +106,29 @@ public class CustomerServiceImpl implements CustomerService {
     public List<CustomerResponse> getCustomers(String query, CustomerStatus status) {
         String trimmedQuery = query != null ? query.trim() : null;
         List<Customer> customers = customerRepository.findWithFilters(trimmedQuery, status);
+        if (customers.isEmpty()) {
+            return List.of();
+        }
+
+        List<Long> customerIds = customers.stream().map(Customer::getId).toList();
+        Map<Long, Object[]> statsByCustomerId = new HashMap<>();
+        for (Object[] row : saleRepository.getCustomerSalesStatsByCustomerIds(customerIds)) {
+            if (row != null && row[0] != null) {
+                statsByCustomerId.put(((Number) row[0]).longValue(), row);
+            }
+        }
+
+        Map<Long, BigDecimal> repaidByCustomerId = new HashMap<>();
+        for (Object[] row : repaymentRepository.getTotalRepaidByCustomerIds(customerIds)) {
+            if (row != null && row[0] != null) {
+                repaidByCustomerId.put(((Number) row[0]).longValue(),
+                        row[1] != null ? (BigDecimal) row[1] : BigDecimal.ZERO);
+            }
+        }
+
         return customers.stream()
-                .map(this::toCustomerResponseWithStats)
+                .map(c -> toCustomerResponseWithStats(c, statsByCustomerId.get(c.getId()),
+                        repaidByCustomerId.getOrDefault(c.getId(), BigDecimal.ZERO)))
                 .toList();
     }
 
@@ -151,7 +174,7 @@ public class CustomerServiceImpl implements CustomerService {
         Sale targetSale = null;
 
         if (request.getSaleId() != null) {
-            targetSale = saleRepository.findById(request.getSaleId())
+            targetSale = saleRepository.findByIdForUpdate(request.getSaleId())
                     .orElseThrow(() -> new ResourceNotFoundException("Sale not found with id: " + request.getSaleId()));
             if (targetSale.getStatus() == SaleStatus.CANCELLED) {
                 throw new IllegalArgumentException("Cannot record repayment for a cancelled sale");
@@ -164,10 +187,10 @@ public class CustomerServiceImpl implements CustomerService {
             }
             customer = targetSale.getCustomer();
             if (customer == null && request.getCustomerId() != null) {
-                customer = customerRepository.findById(request.getCustomerId()).orElse(null);
+                customer = customerRepository.findByIdForUpdate(request.getCustomerId()).orElse(null);
             }
         } else if (request.getCustomerId() != null) {
-            customer = customerRepository.findById(request.getCustomerId())
+            customer = customerRepository.findByIdForUpdate(request.getCustomerId())
                     .orElseThrow(() -> new ResourceNotFoundException("Customer not found with id: " + request.getCustomerId()));
         }
 
@@ -273,14 +296,19 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     private CustomerResponse toCustomerResponseWithStats(Customer customer) {
-        CustomerResponse response = CustomerResponse.fromEntity(customer);
         List<Object[]> stats = saleRepository.getCustomerSalesStats(customer.getId());
-        if (stats != null && !stats.isEmpty() && stats.get(0) != null) {
-            Object[] row = stats.get(0);
-            long count = row[0] != null ? ((Number) row[0]).longValue() : 0L;
-            BigDecimal purchasesTotal = row[1] != null ? (BigDecimal) row[1] : BigDecimal.ZERO;
-            BigDecimal paidTotal = row[2] != null ? (BigDecimal) row[2] : BigDecimal.ZERO;
-            BigDecimal dueTotal = row[3] != null ? (BigDecimal) row[3] : BigDecimal.ZERO;
+        Object[] row = (stats != null && !stats.isEmpty()) ? stats.get(0) : null;
+        BigDecimal repaid = repaymentRepository.getTotalRepaidByCustomerId(customer.getId());
+        return toCustomerResponseWithStats(customer, row != null ? new Object[]{customer.getId(), row[0], row[1], row[2], row[3]} : null, repaid);
+    }
+
+    private CustomerResponse toCustomerResponseWithStats(Customer customer, Object[] row, BigDecimal repaid) {
+        CustomerResponse response = CustomerResponse.fromEntity(customer);
+        if (row != null) {
+            long count = row[1] != null ? ((Number) row[1]).longValue() : 0L;
+            BigDecimal purchasesTotal = row[2] != null ? (BigDecimal) row[2] : BigDecimal.ZERO;
+            BigDecimal paidTotal = row[3] != null ? (BigDecimal) row[3] : BigDecimal.ZERO;
+            BigDecimal dueTotal = row[4] != null ? (BigDecimal) row[4] : BigDecimal.ZERO;
 
             response.setTotalPurchasesCount(count);
             response.setTotalPurchasesAmount(purchasesTotal);
@@ -288,7 +316,6 @@ public class CustomerServiceImpl implements CustomerService {
             response.setTotalDueAmount(dueTotal);
         }
 
-        BigDecimal repaid = repaymentRepository.getTotalRepaidByCustomerId(customer.getId());
         response.setTotalRepaidAmount(repaid != null ? repaid : BigDecimal.ZERO);
 
         return response;

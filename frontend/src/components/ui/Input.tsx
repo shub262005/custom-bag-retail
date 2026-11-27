@@ -34,7 +34,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             } ${rightIcon ? 'pr-9' : 'pr-3'} ${
               error
                 ? 'border-red-300 focus:border-red-500 focus:ring-red-200'
-                : 'border-slate-300 focus:border-blue-500 focus:ring-blue-100'
+                : 'border-slate-300 focus:border-brand-500 focus:ring-brand-100'
             } ${className}`}
             {...props}
           />

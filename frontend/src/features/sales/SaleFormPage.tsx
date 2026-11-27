@@ -217,7 +217,7 @@ function SaleForm({ original }: { original?: SaleResponse }) {
                 onClick={() => { setIsDueSale(false); setPaidNow('0'); }}
                 className={`py-1.5 px-2 text-xs font-medium rounded-md border text-center transition-colors ${
                   !isDueSale
-                    ? 'bg-blue-600 text-white border-blue-600 shadow-2xs font-semibold'
+                    ? 'bg-brand-600 text-white border-brand-600 shadow-2xs font-semibold'
                     : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
                 }`}
               >
@@ -254,7 +254,7 @@ function SaleForm({ original }: { original?: SaleResponse }) {
                   setCustomerName('')
                   setCustomerPhone('')
                 }}
-                className="text-xs text-blue-600 hover:underline font-medium"
+                className="text-xs text-brand-600 hover:underline font-medium"
               >
                 {isNewCustomer ? 'Search Existing' : '+ New Customer'}
               </button>

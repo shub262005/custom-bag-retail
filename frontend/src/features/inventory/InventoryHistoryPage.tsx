@@ -1,5 +1,5 @@
 import { formatDateTime } from '../../utils/formatters'
-import React, { useState, useMemo, useEffect } from 'react'
+import React, { useState, useMemo } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { PageHeader } from '../../components/layout/PageHeader'
 import {
@@ -40,16 +40,17 @@ export const InventoryHistoryPage: React.FC = () => {
 
   // Filter States
   const [selectedProductId, setSelectedProductId] = useState<string>(initialProductId)
+  const [prevInitialProductId, setPrevInitialProductId] = useState<string>(initialProductId)
   const [selectedType, setSelectedType] = useState<TransactionType | ''>('')
   const [startDate, setStartDate] = useState<string>('')
   const [endDate, setEndDate] = useState<string>('')
 
-  // Sync state if URL query param changes
-  useEffect(() => {
+  if (initialProductId !== prevInitialProductId) {
+    setPrevInitialProductId(initialProductId)
     if (initialProductId) {
       setSelectedProductId(initialProductId)
     }
-  }, [initialProductId])
+  }
 
   // Products for dropdown filter
   const { productsQuery } = useProducts()
@@ -75,7 +76,7 @@ export const InventoryHistoryPage: React.FC = () => {
 
   // Query transactions from backend
   const { data: rawTransactions, isLoading, isError, refetch } = useInventoryTransactions(filterParams)
-  const transactions = rawTransactions || []
+  const transactions = useMemo(() => rawTransactions ?? [], [rawTransactions])
 
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1)
@@ -150,7 +151,7 @@ export const InventoryHistoryPage: React.FC = () => {
                   }
                   setCurrentPage(1)
                 }}
-                className="text-xs bg-white border border-slate-300 rounded-md px-2.5 py-1.5 text-slate-700 max-w-[200px] truncate focus:outline-hidden focus:ring-1 focus:ring-blue-500"
+                className="text-xs bg-white border border-slate-300 rounded-md px-2.5 py-1.5 text-slate-700 max-w-[200px] truncate focus:outline-hidden focus:ring-1 focus:ring-brand-500"
               >
                 <option value="">All Products</option>
                 {products.map((p) => (
@@ -170,7 +171,7 @@ export const InventoryHistoryPage: React.FC = () => {
                   setSelectedType(e.target.value as TransactionType | '')
                   setCurrentPage(1)
                 }}
-                className="text-xs bg-white border border-slate-300 rounded-md px-2.5 py-1.5 text-slate-700 focus:outline-hidden focus:ring-1 focus:ring-blue-500"
+                className="text-xs bg-white border border-slate-300 rounded-md px-2.5 py-1.5 text-slate-700 focus:outline-hidden focus:ring-1 focus:ring-brand-500"
               >
                 <option value="">All Types</option>
                 <option value="STOCK_IN">Stock In</option>
@@ -189,7 +190,7 @@ export const InventoryHistoryPage: React.FC = () => {
                   setStartDate(e.target.value)
                   setCurrentPage(1)
                 }}
-                className="text-xs bg-white border border-slate-300 rounded-md px-2 py-1 text-slate-700 focus:outline-hidden focus:ring-1 focus:ring-blue-500"
+                className="text-xs bg-white border border-slate-300 rounded-md px-2 py-1 text-slate-700 focus:outline-hidden focus:ring-1 focus:ring-brand-500"
                 title="From Date"
               />
               <span className="text-xs text-slate-400">to</span>
@@ -200,7 +201,7 @@ export const InventoryHistoryPage: React.FC = () => {
                   setEndDate(e.target.value)
                   setCurrentPage(1)
                 }}
-                className="text-xs bg-white border border-slate-300 rounded-md px-2 py-1 text-slate-700 focus:outline-hidden focus:ring-1 focus:ring-blue-500"
+                className="text-xs bg-white border border-slate-300 rounded-md px-2 py-1 text-slate-700 focus:outline-hidden focus:ring-1 focus:ring-brand-500"
                 title="To Date"
               />
             </div>
@@ -322,7 +323,7 @@ export const InventoryHistoryPage: React.FC = () => {
                               ? 'text-emerald-700'
                               : isStockOut
                               ? 'text-red-700'
-                              : 'text-blue-700'
+                              : 'text-brand-700'
                           }`}
                         >
                           {isStockIn && `+${tx.quantity}`}

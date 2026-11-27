@@ -29,7 +29,7 @@ export function SaleDetailsPage() {
   const [invoiceOpen, setInvoiceOpen] = useState(false)
   if (!validSaleId(saleId)) return <ErrorAlert message="Invalid sale ID." />
   if (query.isPending) return <SkeletonTable rows={5} cols={5} />
-  if (query.isError) return <div className="space-y-4"><ErrorAlert message={getErrorMessage(query.error)} onRetry={() => query.refetch()} /><Link to="/sales" className="text-blue-700">Back to Sales</Link></div>
+  if (query.isError) return <div className="space-y-4"><ErrorAlert message={getErrorMessage(query.error)} onRetry={() => query.refetch()} /><Link to="/sales" className="text-brand-700">Back to Sales</Link></div>
   const sale = query.data
   const cancelled = sale.status === 'CANCELLED'
   const canCancel = user?.role === 'ADMIN' || user?.role === 'INVENTORY_MANAGER'
@@ -136,7 +136,7 @@ export function SaleDetailsPage() {
             <h2 className="font-semibold text-slate-800">Customer</h2>
             <Link
               to={`/customers/${sale.customer.id}`}
-              className="text-xs font-medium text-blue-600 hover:text-blue-800 hover:underline"
+              className="text-xs font-medium text-brand-600 hover:text-brand-800 hover:underline"
             >
               View Ledger →
             </Link>
@@ -144,7 +144,7 @@ export function SaleDetailsPage() {
           <p><span className="text-slate-500">Name:</span> <strong className="text-slate-800">{sale.customer.name}</strong></p>
           <p>
             <span className="text-slate-500">Phone:</span>{' '}
-            <a href={`tel:${sale.customer.phone}`} className="text-blue-600 hover:underline font-medium">
+            <a href={`tel:${sale.customer.phone}`} className="text-brand-600 hover:underline font-medium">
               {sale.customer.phone}
             </a>
           </p>

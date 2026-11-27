@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { Modal } from '../../components/ui/Modal'
 import { Input } from '../../components/ui/Input'
 import { Select } from '../../components/ui/Select'
@@ -15,7 +15,12 @@ export interface BrandFormModalProps {
   brandToEdit?: BrandResponse | null
 }
 
-export const BrandFormModal: React.FC<BrandFormModalProps> = ({
+export const BrandFormModal: React.FC<BrandFormModalProps> = (props) => {
+  if (!props.isOpen) return null
+  return <BrandFormModalInner key={props.brandToEdit?.id ?? 'new'} {...props} />
+}
+
+const BrandFormModalInner: React.FC<BrandFormModalProps> = ({
   isOpen,
   onClose,
   brandToEdit,
@@ -24,24 +29,11 @@ export const BrandFormModal: React.FC<BrandFormModalProps> = ({
   const { createBrandMutation, updateBrandMutation } = useBrands()
   const toast = useToast()
 
-  const [name, setName] = useState('')
-  const [status, setStatus] = useState<BrandStatus>('ACTIVE')
+  const [name, setName] = useState(brandToEdit?.name ?? '')
+  const [status, setStatus] = useState<BrandStatus>(brandToEdit?.status ?? 'ACTIVE')
   const [nameError, setNameError] = useState<string | null>(null)
   const [serverError, setServerError] = useState<string | null>(null)
   const [serverValidationErrors, setServerValidationErrors] = useState<Record<string, string> | undefined>(undefined)
-
-  useEffect(() => {
-    if (brandToEdit) {
-      setName(brandToEdit.name)
-      setStatus(brandToEdit.status)
-    } else {
-      setName('')
-      setStatus('ACTIVE')
-    }
-    setNameError(null)
-    setServerError(null)
-    setServerValidationErrors(undefined)
-  }, [brandToEdit, isOpen])
 
   const validate = (): boolean => {
     setNameError(null)

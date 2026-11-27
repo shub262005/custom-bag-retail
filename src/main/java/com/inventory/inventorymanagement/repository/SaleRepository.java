@@ -111,6 +111,15 @@ public interface SaleRepository extends JpaRepository<Sale, Long> {
            "FROM Sale s WHERE s.customer.id = :customerId AND s.status = com.inventory.inventorymanagement.entity.SaleStatus.COMPLETED")
     List<Object[]> getCustomerSalesStats(@Param("customerId") Long customerId);
 
+    @Query("SELECT s.customer.id, COUNT(s), COALESCE(SUM(s.grandTotal), 0), COALESCE(SUM(s.paidAmount), 0), COALESCE(SUM(s.dueAmount), 0) " +
+           "FROM Sale s WHERE s.customer.id IN :customerIds AND s.status = com.inventory.inventorymanagement.entity.SaleStatus.COMPLETED " +
+           "GROUP BY s.customer.id")
+    List<Object[]> getCustomerSalesStatsByCustomerIds(@Param("customerIds") List<Long> customerIds);
+
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT s FROM Sale s WHERE s.id = :id")
+    Optional<Sale> findByIdForUpdate(@Param("id") Long id);
+
     @Query("SELECT COALESCE(SUM(s.dueAmount), 0) FROM Sale s WHERE s.status = com.inventory.inventorymanagement.entity.SaleStatus.COMPLETED")
     BigDecimal getTotalOutstandingDue();
 }

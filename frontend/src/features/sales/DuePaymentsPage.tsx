@@ -141,7 +141,7 @@ export const DuePaymentsPage: React.FC = () => {
                   setCurrentPage(1)
                 }}
                 placeholder="Search customer name, phone number, or sale number..."
-                className="w-full rounded-md border border-slate-300 text-sm text-slate-900 bg-white pl-8 pr-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500"
+                className="w-full rounded-md border border-slate-300 text-sm text-slate-900 bg-white pl-8 pr-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-500"
               />
             </div>
           </div>
@@ -158,7 +158,7 @@ export const DuePaymentsPage: React.FC = () => {
                 setOnlyPending(e.target.value === 'pending')
                 setCurrentPage(1)
               }}
-              className="w-full rounded-md border border-slate-300 text-sm text-slate-900 bg-white px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500"
+              className="w-full rounded-md border border-slate-300 text-sm text-slate-900 bg-white px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-500"
             >
               <option value="pending">Pending Dues Only</option>
               <option value="all">All Credit Sales (including settled)</option>
@@ -242,7 +242,7 @@ export const DuePaymentsPage: React.FC = () => {
                 return (
                   <TableRow key={sale.id}>
                     {/* Sale # */}
-                    <TableCell className="font-mono font-medium text-blue-600">
+                    <TableCell className="font-mono font-medium text-brand-600">
                       <Link to={`/sales/${sale.id}`} className="hover:underline">
                         {sale.saleNumber}
                       </Link>
@@ -256,7 +256,7 @@ export const DuePaymentsPage: React.FC = () => {
                       {customer ? (
                         <Link
                           to={`/customers/${customer.id}`}
-                          className="hover:underline text-blue-600 hover:text-blue-800"
+                          className="hover:underline text-brand-600 hover:text-brand-800"
                         >
                           {customer.name}
                         </Link>

@@ -107,7 +107,7 @@ export const SupplierListPage: React.FC = () => {
   }
 
   // Client-side pagination over retrieved supplier list
-  const suppliers = suppliersQuery.data || []
+  const suppliers = useMemo(() => suppliersQuery.data ?? [], [suppliersQuery.data])
   const totalItems = suppliers.length
   const totalPages = Math.max(1, Math.ceil(totalItems / pageSize))
 
@@ -161,7 +161,7 @@ export const SupplierListPage: React.FC = () => {
             value={searchInput}
             onChange={handleSearchChange}
             placeholder="Search by supplier name, GST, phone, or email..."
-            className="w-full pl-9 pr-8 py-2 text-sm bg-white border border-slate-300 rounded-md placeholder:text-slate-400 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500 transition-colors"
+            className="w-full pl-9 pr-8 py-2 text-sm bg-white border border-slate-300 rounded-md placeholder:text-slate-400 text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-500 transition-colors"
           />
           {searchInput && (
             <button
@@ -181,7 +181,7 @@ export const SupplierListPage: React.FC = () => {
             onClick={() => handleStatusFilterChange('')}
             className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
               statusFilter === ''
-                ? 'bg-blue-50 text-blue-700 border border-blue-200 shadow-xs'
+                ? 'bg-brand-50 text-brand-700 border border-brand-200 shadow-xs'
                 : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200'
             }`}
           >
@@ -368,7 +368,7 @@ export const SupplierListPage: React.FC = () => {
                           variant="ghost"
                           size="sm"
                           onClick={() => handleOpenEditModal(supplier)}
-                          className="h-8 w-8 p-0 text-slate-600 hover:text-blue-600 hover:bg-blue-50"
+                          className="h-8 w-8 p-0 text-slate-600 hover:text-brand-600 hover:bg-brand-50"
                           title="Edit supplier"
                         >
                           <Edit2 className="w-3.5 h-3.5" />

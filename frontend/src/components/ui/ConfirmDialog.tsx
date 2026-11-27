@@ -50,7 +50,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
       <div className="flex items-start gap-3">
         <div
           className={`p-2 rounded-full shrink-0 ${
-            isDestructive ? 'bg-red-100 text-red-600' : 'bg-blue-100 text-blue-600'
+            isDestructive ? 'bg-red-100 text-red-600' : 'bg-brand-100 text-brand-600'
           }`}
         >
           {isDestructive ? <AlertTriangle className="w-5 h-5" /> : <Info className="w-5 h-5" />}

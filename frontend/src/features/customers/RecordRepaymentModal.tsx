@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { Modal } from '../../components/ui/Modal'
 import { Button } from '../../components/ui/Button'
 import { Input } from '../../components/ui/Input'
@@ -23,7 +23,12 @@ interface RecordRepaymentModalProps {
   onSuccess?: () => void
 }
 
-export const RecordRepaymentModal: React.FC<RecordRepaymentModalProps> = ({
+export const RecordRepaymentModal: React.FC<RecordRepaymentModalProps> = (props) => {
+  if (!props.isOpen) return null
+  return <RecordRepaymentModalInner key={`${props.customerId}-${props.saleId ?? 'all'}-${props.maxDueAmount}`} {...props} />
+}
+
+const RecordRepaymentModalInner: React.FC<RecordRepaymentModalProps> = ({
   isOpen,
   onClose,
   customerId,
@@ -42,16 +47,6 @@ export const RecordRepaymentModal: React.FC<RecordRepaymentModalProps> = ({
   const [repaymentDate, setRepaymentDate] = useState<string>(localToday())
   const [notes, setNotes] = useState<string>('')
   const [error, setError] = useState<string>('')
-
-  useEffect(() => {
-    if (isOpen) {
-      setAmount(String(maxDueAmount || ''))
-      setPaymentMethod('CASH')
-      setRepaymentDate(localToday())
-      setNotes('')
-      setError('')
-    }
-  }, [isOpen, maxDueAmount])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()

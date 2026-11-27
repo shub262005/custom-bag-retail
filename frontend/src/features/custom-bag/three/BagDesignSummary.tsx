@@ -111,7 +111,7 @@ export function BagDesignSummary({ configuration, price }: BagDesignSummaryProps
           </div>
           <div className="mt-4 flex items-end justify-between gap-3 border-t border-slate-200 pt-4">
             <span className="text-sm font-bold text-slate-900">Estimated Total</span>
-            <span className="text-xl font-extrabold text-blue-600">{formatINR(price.total)}</span>
+            <span className="text-xl font-extrabold text-brand-600">{formatINR(price.total)}</span>
           </div>
           <p className="mt-2 text-[11px] leading-relaxed text-slate-400">
             Final price may change after admin review.

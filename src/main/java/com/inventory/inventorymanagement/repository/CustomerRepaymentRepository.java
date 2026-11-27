@@ -19,6 +19,9 @@ public interface CustomerRepaymentRepository extends JpaRepository<CustomerRepay
     @Query("SELECT COALESCE(SUM(r.amount), 0) FROM CustomerRepayment r WHERE r.customer.id = :customerId")
     BigDecimal getTotalRepaidByCustomerId(@Param("customerId") Long customerId);
 
+    @Query("SELECT r.customer.id, COALESCE(SUM(r.amount), 0) FROM CustomerRepayment r WHERE r.customer.id IN :customerIds GROUP BY r.customer.id")
+    List<Object[]> getTotalRepaidByCustomerIds(@Param("customerIds") List<Long> customerIds);
+
     @Query("SELECT COALESCE(SUM(r.amount), 0) FROM CustomerRepayment r")
     BigDecimal getTotalRepaidAll();
 }

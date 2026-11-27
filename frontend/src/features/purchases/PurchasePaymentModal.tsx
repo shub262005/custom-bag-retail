@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react'
+import React, { useState, useMemo } from 'react'
 import { Modal } from '../../components/ui/Modal'
 import { Button } from '../../components/ui/Button'
 import { Input } from '../../components/ui/Input'
@@ -25,7 +25,12 @@ export interface PurchasePaymentModalProps {
   paymentToEdit?: PurchasePaymentResponse | null
 }
 
-export const PurchasePaymentModal: React.FC<PurchasePaymentModalProps> = ({
+export const PurchasePaymentModal: React.FC<PurchasePaymentModalProps> = (props) => {
+  if (!props.isOpen) return null
+  return <PurchasePaymentModalInner key={props.paymentToEdit?.id ?? `new-${props.purchase.id}`} {...props} />
+}
+
+const PurchasePaymentModalInner: React.FC<PurchasePaymentModalProps> = ({
   isOpen,
   onClose,
   purchase,
@@ -41,11 +46,17 @@ export const PurchasePaymentModal: React.FC<PurchasePaymentModalProps> = ({
   const today = localToday()
 
   // Form state
-  const [amount, setAmount] = useState<string>('')
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('CASH')
-  const [paymentDate, setPaymentDate] = useState<string>(today)
-  const [paymentReference, setPaymentReference] = useState<string>('')
-  const [notes, setNotes] = useState<string>('')
+  const [amount, setAmount] = useState<string>(
+    paymentToEdit
+      ? String(paymentToEdit.amount)
+      : purchase.outstandingAmount > 0
+      ? String(purchase.outstandingAmount)
+      : ''
+  )
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(paymentToEdit?.paymentMethod ?? 'CASH')
+  const [paymentDate, setPaymentDate] = useState<string>(paymentToEdit?.paymentDate ?? today)
+  const [paymentReference, setPaymentReference] = useState<string>(paymentToEdit?.paymentReference ?? '')
+  const [notes, setNotes] = useState<string>(paymentToEdit?.notes ?? '')
 
   // UI state
   const [clientErrors, setClientErrors] = useState<Record<string, string>>({})
@@ -61,28 +72,6 @@ export const PurchasePaymentModal: React.FC<PurchasePaymentModalProps> = ({
     // New payment mode: remaining balance
     return Math.max(0, purchase.outstandingAmount)
   }, [isEditMode, paymentToEdit, purchase.grandTotal, purchase.totalPaid, purchase.outstandingAmount])
-
-  // Sync state when modal opens or paymentToEdit changes
-  useEffect(() => {
-    if (isOpen) {
-      setClientErrors({})
-      setApiError(null)
-
-      if (paymentToEdit) {
-        setAmount(String(paymentToEdit.amount))
-        setPaymentMethod(paymentToEdit.paymentMethod)
-        setPaymentDate(paymentToEdit.paymentDate)
-        setPaymentReference(paymentToEdit.paymentReference || '')
-        setNotes(paymentToEdit.notes || '')
-      } else {
-        setAmount(purchase.outstandingAmount > 0 ? String(purchase.outstandingAmount) : '')
-        setPaymentMethod('CASH')
-        setPaymentDate(today)
-        setPaymentReference('')
-        setNotes('')
-      }
-    }
-  }, [isOpen, paymentToEdit, purchase.outstandingAmount, today])
 
   const validate = (): boolean => {
     const errors: Record<string, string> = {}
@@ -196,7 +185,7 @@ export const PurchasePaymentModal: React.FC<PurchasePaymentModalProps> = ({
           </div>
           <div className="flex justify-between pt-1 border-t border-slate-200">
             <span className="font-semibold text-slate-700">Max Allowed Payment:</span>
-            <span className="font-bold text-blue-700">{formatINR(maxAllowedAmount)}</span>
+            <span className="font-bold text-brand-700">{formatINR(maxAllowedAmount)}</span>
           </div>
         </div>
 

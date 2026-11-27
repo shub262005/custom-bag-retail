@@ -104,11 +104,7 @@ public class CustomBagRequestServiceImpl implements CustomBagRequestService {
             String requestNumber, String customer) {
         String numberFilter = normalized(requestNumber);
         String customerFilter = normalized(customer);
-        return requests.findAll(Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id"))).stream()
-                .filter(r -> status == null || r.getStatus() == status)
-                .filter(r -> numberFilter == null || r.getRequestNumber().toLowerCase(Locale.ROOT).contains(numberFilter))
-                .filter(r -> customerFilter == null || r.getCustomer().getName().toLowerCase(Locale.ROOT).contains(customerFilter)
-                        || r.getCustomer().getEmail().toLowerCase(Locale.ROOT).contains(customerFilter))
+        return requests.findAdminRequestsWithFilters(status, numberFilter, customerFilter).stream()
                 .map(CustomBagAdminSummaryResponse::fromEntity).toList();
     }
 

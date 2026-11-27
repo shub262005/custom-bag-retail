@@ -34,7 +34,7 @@ export function ProductScanner({ products, disabled = false, onProduct, label }:
     return { accepted: !message, message: message || `${match.product.name}: added 1 unit.` }
   }
 
-  return <div className="space-y-3 rounded-lg border border-blue-200 bg-blue-50/40 p-3">
+  return <div className="space-y-3 rounded-lg border border-brand-200 bg-brand-50/40 p-3">
     <div className="flex flex-wrap items-end gap-2">
       <div className="min-w-48 flex-1"><Input ref={input} label="Scan product SKU / barcode" value={code} disabled={disabled}
         placeholder="Focus here, then scan" autoComplete="off" maxLength={1000}

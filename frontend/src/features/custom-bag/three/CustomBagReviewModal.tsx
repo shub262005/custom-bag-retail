@@ -50,7 +50,7 @@ export function CustomBagReviewModal({ configuration, price, logoFile, onClose, 
             <dt className="text-slate-500">Features</dt><dd>{[configuration.frontPocket && 'Front pocket', configuration.sidePockets && 'Side pockets', configuration.laptopPadding && 'Laptop padding', configuration.waterResistant && 'Water resistant'].filter(Boolean).join(', ') || 'None'}</dd>
             <dt className="text-slate-500">Logo</dt><dd>{logoFile ? logoFile.name : 'Not included'}</dd>
             <dt className="text-slate-500">Custom text</dt><dd>{configuration.customText.trim() || 'Not included'}</dd>
-            <dt className="text-slate-500">Live estimate</dt><dd className="font-bold text-blue-600">{formatINR(price.total)}</dd>
+            <dt className="text-slate-500">Live estimate</dt><dd className="font-bold text-brand-600">{formatINR(price.total)}</dd>
           </dl>
           <label className="block"><span className="text-xs font-semibold text-slate-700">Customer notes</span><textarea value={notes} maxLength={1000} onChange={e => setNotes(e.target.value)} rows={4} className="mt-2 w-full rounded-md border border-slate-200 p-3" placeholder="Anything the store should know about this request?" /></label>
           {error && <ErrorAlert title="Request could not be submitted" message={error} />}

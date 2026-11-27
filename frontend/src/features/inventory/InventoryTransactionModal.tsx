@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react'
+import React, { useState, useMemo } from 'react'
 import { Modal } from '../../components/ui/Modal'
 import { Button } from '../../components/ui/Button'
 import { Input } from '../../components/ui/Input'
@@ -30,7 +30,12 @@ export interface InventoryTransactionModalProps {
   onSuccess?: () => void
 }
 
-export const InventoryTransactionModal: React.FC<InventoryTransactionModalProps> = ({
+export const InventoryTransactionModal: React.FC<InventoryTransactionModalProps> = (props) => {
+  if (!props.isOpen) return null
+  return <InventoryTransactionModalInner key={props.initialProduct?.id ?? 'new'} {...props} />
+}
+
+const InventoryTransactionModalInner: React.FC<InventoryTransactionModalProps> = ({
   isOpen,
   onClose,
   initialProduct = null,
@@ -49,12 +54,14 @@ export const InventoryTransactionModal: React.FC<InventoryTransactionModalProps>
   }, [allProducts])
 
   // Form State
-  const [selectedProductId, setSelectedProductId] = useState<string>('')
+  const [manualProductId, setManualProductId] = useState<string>(
+    initialProduct && initialProduct.status === 'ACTIVE' ? String(initialProduct.id) : ''
+  )
+  const selectedProductId = manualProductId || (activeProducts[0] ? String(activeProducts[0].id) : '')
+  const setSelectedProductId = setManualProductId
   const [transactionType, setTransactionType] = useState<TransactionType>('STOCK_IN')
   const [quantityInput, setQuantityInput] = useState<string>('')
-  const [movementDate, setMovementDate] = useState<string>(() => {
-    return localToday()
-  })
+  const [movementDate, setMovementDate] = useState<string>(() => localToday())
   const [referenceType, setReferenceType] = useState<string>('')
   const [referenceId, setReferenceId] = useState<string>('')
   const [reason, setReason] = useState<string>('')
@@ -63,27 +70,6 @@ export const InventoryTransactionModal: React.FC<InventoryTransactionModalProps>
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [apiError, setApiError] = useState<string | null>(null)
   const [showConfirmation, setShowConfirmation] = useState<boolean>(false)
-
-  // Sync initial product if provided
-  useEffect(() => {
-    if (isOpen) {
-      setApiError(null)
-      setErrors({})
-      setShowConfirmation(false)
-
-      if (initialProduct && initialProduct.status === 'ACTIVE') {
-        setSelectedProductId(String(initialProduct.id))
-      } else if (activeProducts.length > 0) {
-        setSelectedProductId(current => current || String(activeProducts[0].id))
-      }
-
-      setQuantityInput('')
-      setReason('')
-      setReferenceType('')
-      setReferenceId('')
-      setMovementDate(localToday())
-    }
-  }, [isOpen, initialProduct, activeProducts])
 
   const selectedProduct = useMemo(() => {
     return activeProducts.find((p) => String(p.id) === selectedProductId) || null
@@ -329,7 +315,7 @@ export const InventoryTransactionModal: React.FC<InventoryTransactionModalProps>
                 <div className="flex items-center gap-2">
                   <span className="text-slate-400 line-through text-xs">{currentStock}</span>
                   <span className="text-xs font-bold text-slate-400">→</span>
-                  <span className="text-base font-extrabold text-blue-600">
+                  <span className="text-base font-extrabold text-brand-600">
                     {previewData?.targetStock} units
                   </span>
                 </div>
@@ -475,11 +461,11 @@ export const InventoryTransactionModal: React.FC<InventoryTransactionModalProps>
                   }}
                   className={`p-2.5 border rounded-lg text-left transition-all select-none flex flex-col items-center sm:items-start text-center sm:text-left ${
                     transactionType === 'ADJUSTMENT'
-                      ? 'border-blue-500 bg-blue-50 ring-1 ring-blue-500'
+                      ? 'border-brand-500 bg-brand-50 ring-1 ring-brand-500'
                       : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'
                   }`}
                 >
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-blue-700">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-brand-700">
                     <RefreshCw className="w-3.5 h-3.5" />
                     <span>ADJUSTMENT</span>
                   </div>
@@ -500,7 +486,7 @@ export const InventoryTransactionModal: React.FC<InventoryTransactionModalProps>
                   <span className="text-red-500"> *</span>
                 </label>
                 {transactionType === 'ADJUSTMENT' && (
-                  <span className="text-[11px] font-medium text-blue-600">
+                  <span className="text-[11px] font-medium text-brand-600">
                     Desired Final Shelf Count
                   </span>
                 )}
@@ -540,14 +526,14 @@ export const InventoryTransactionModal: React.FC<InventoryTransactionModalProps>
                   className={`mt-2 p-2.5 rounded border text-xs flex items-center justify-between ${
                     previewData.hasWarning
                       ? 'bg-amber-50 border-amber-200 text-amber-900'
-                      : 'bg-blue-50/70 border-blue-200 text-blue-900'
+                      : 'bg-brand-50/70 border-brand-200 text-brand-900'
                   }`}
                 >
                   <div className="flex items-center gap-1.5">
                     {previewData.hasWarning ? (
                       <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
                     ) : (
-                      <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-brand-600 shrink-0" />
                     )}
                     <span>
                       {previewData.warningText ||

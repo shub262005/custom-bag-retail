@@ -160,7 +160,7 @@ export const PurchaseListPage: React.FC = () => {
                   setCurrentPage(1)
                 }}
                 placeholder="Search purchase number, invoice or supplier..."
-                className="w-full rounded-md border border-slate-300 text-sm text-slate-900 bg-white pl-8 pr-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500"
+                className="w-full rounded-md border border-slate-300 text-sm text-slate-900 bg-white pl-8 pr-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-500"
               />
             </div>
           </div>
@@ -177,7 +177,7 @@ export const PurchaseListPage: React.FC = () => {
                 setSelectedSupplierId(e.target.value)
                 setCurrentPage(1)
               }}
-              className="w-full rounded-md border border-slate-300 text-sm text-slate-900 bg-white px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500"
+              className="w-full rounded-md border border-slate-300 text-sm text-slate-900 bg-white px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-500"
             >
               <option value="">All Suppliers</option>
               {suppliers.map((s) => (
@@ -200,7 +200,7 @@ export const PurchaseListPage: React.FC = () => {
                 setSelectedPaymentStatus(e.target.value as PaymentStatus | '')
                 setCurrentPage(1)
               }}
-              className="w-full rounded-md border border-slate-300 text-sm text-slate-900 bg-white px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500"
+              className="w-full rounded-md border border-slate-300 text-sm text-slate-900 bg-white px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-500"
             >
               <option value="">All Payments</option>
               <option value="PAID">Paid</option>
@@ -221,7 +221,7 @@ export const PurchaseListPage: React.FC = () => {
                 setSelectedStatus(e.target.value)
                 setCurrentPage(1)
               }}
-              className="w-full rounded-md border border-slate-300 text-sm text-slate-900 bg-white px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500"
+              className="w-full rounded-md border border-slate-300 text-sm text-slate-900 bg-white px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-500"
             >
               <option value="">All Statuses</option>
               <option value="COMPLETED">Completed</option>
@@ -260,7 +260,7 @@ export const PurchaseListPage: React.FC = () => {
                 setStartDate(e.target.value)
                 setCurrentPage(1)
               }}
-              className="rounded-md border border-slate-300 text-xs text-slate-900 bg-white px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500"
+              className="rounded-md border border-slate-300 text-xs text-slate-900 bg-white px-2 py-1 focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-500"
             />
             <span className="text-slate-400 text-xs">to</span>
             <input
@@ -271,7 +271,7 @@ export const PurchaseListPage: React.FC = () => {
                 setEndDate(e.target.value)
                 setCurrentPage(1)
               }}
-              className="rounded-md border border-slate-300 text-xs text-slate-900 bg-white px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500"
+              className="rounded-md border border-slate-300 text-xs text-slate-900 bg-white px-2 py-1 focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-500"
             />
           </div>
         </div>
@@ -331,10 +331,10 @@ export const PurchaseListPage: React.FC = () => {
               {paginatedPurchases.map((purchase) => (
                 <TableRow key={purchase.id}>
                   {/* Purchase Number */}
-                  <TableCell className="font-mono font-medium text-blue-600">
+                  <TableCell className="font-mono font-medium text-brand-600">
                     <Link
                       to={`/purchases/${purchase.id}`}
-                      className="hover:underline hover:text-blue-800"
+                      className="hover:underline hover:text-brand-800"
                     >
                       {purchase.purchaseNumber}
                     </Link>
@@ -395,7 +395,7 @@ export const PurchaseListPage: React.FC = () => {
                       {/* Edit Action (Only for COMPLETED purchases) */}
                       {purchase.status === 'COMPLETED' && (
                         <Link to={`/purchases/${purchase.id}/edit`} title="Edit Purchase">
-                          <Button size="sm" variant="ghost" className="p-1.5 text-slate-600 hover:text-blue-600">
+                          <Button size="sm" variant="ghost" className="p-1.5 text-slate-600 hover:text-brand-600">
                             <Edit2 className="w-3.5 h-3.5" />
                           </Button>
                         </Link>

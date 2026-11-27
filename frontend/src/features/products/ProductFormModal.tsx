@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useRef } from 'react'
 import { Modal } from '../../components/ui/Modal'
 import { Input } from '../../components/ui/Input'
 import { Select } from '../../components/ui/Select'
@@ -22,7 +22,12 @@ export interface ProductFormModalProps {
   productToEdit?: ProductResponse | null
 }
 
-export const ProductFormModal: React.FC<ProductFormModalProps> = ({
+export const ProductFormModal: React.FC<ProductFormModalProps> = (props) => {
+  if (!props.isOpen) return null
+  return <ProductFormModalInner key={props.productToEdit?.id ?? 'new'} {...props} />
+}
+
+const ProductFormModalInner: React.FC<ProductFormModalProps> = ({
   isOpen,
   onClose,
   productToEdit,
@@ -37,21 +42,27 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
   const { brandsQuery } = useBrands('ACTIVE')
 
   // Form states
-  const [name, setName] = useState('')
-  const [sku, setSku] = useState('')
-  const [barcode, setBarcode] = useState('')
+  const [name, setName] = useState(productToEdit?.name || '')
+  const [sku, setSku] = useState(productToEdit?.sku || '')
+  const [barcode, setBarcode] = useState(productToEdit?.barcode || '')
   const [cameraOpen, setCameraOpen] = useState(false)
   const [scanNotice, setScanNotice] = useState('')
   const [cameraError, setCameraError] = useState('')
-  const [categoryId, setCategoryId] = useState<string>('')
-  const [brandId, setBrandId] = useState<string>('')
-  const [color, setColor] = useState('')
-  const [capacity, setCapacity] = useState('')
-  const [purchasePrice, setPurchasePrice] = useState<string>('')
-  const [sellingPrice, setSellingPrice] = useState<string>('')
-  const [minimumStock, setMinimumStock] = useState<string>('5')
-  const [imageUrl, setImageUrl] = useState('')
-  const [status, setStatus] = useState<ProductStatus>('ACTIVE')
+  const [categoryId, setCategoryId] = useState<string>(productToEdit?.category ? String(productToEdit.category.id) : '')
+  const [brandId, setBrandId] = useState<string>(productToEdit?.brand ? String(productToEdit.brand.id) : '')
+  const [color, setColor] = useState(productToEdit?.color || '')
+  const [capacity, setCapacity] = useState(productToEdit?.capacity || '')
+  const [purchasePrice, setPurchasePrice] = useState<string>(
+    productToEdit?.purchasePrice !== undefined ? String(productToEdit.purchasePrice) : ''
+  )
+  const [sellingPrice, setSellingPrice] = useState<string>(
+    productToEdit?.sellingPrice !== undefined ? String(productToEdit.sellingPrice) : ''
+  )
+  const [minimumStock, setMinimumStock] = useState<string>(
+    productToEdit?.minimumStock !== undefined ? String(productToEdit.minimumStock) : '5'
+  )
+  const [imageUrl, setImageUrl] = useState(productToEdit?.imageUrl || '')
+  const [status, setStatus] = useState<ProductStatus>(productToEdit?.status || 'ACTIVE')
   const saving = useRef(false)
 
   // Validation states
@@ -66,31 +77,6 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
     setCameraOpen(false); setScanNotice(''); setCameraError('')
     setFieldErrors({}); setServerError(null); setServerValidationErrors(undefined)
   }
-
-  useEffect(() => {
-    if (productToEdit) {
-      setName(productToEdit.name || '')
-      setSku(productToEdit.sku || '')
-      setBarcode(productToEdit.barcode || '')
-      setCategoryId(productToEdit.category ? String(productToEdit.category.id) : '')
-      setBrandId(productToEdit.brand ? String(productToEdit.brand.id) : '')
-      setColor(productToEdit.color || '')
-      setCapacity(productToEdit.capacity || '')
-      setPurchasePrice(productToEdit.purchasePrice !== undefined ? String(productToEdit.purchasePrice) : '')
-      setSellingPrice(productToEdit.sellingPrice !== undefined ? String(productToEdit.sellingPrice) : '')
-      setMinimumStock(productToEdit.minimumStock !== undefined ? String(productToEdit.minimumStock) : '5')
-      setImageUrl(productToEdit.imageUrl || '')
-      setStatus(productToEdit.status || 'ACTIVE')
-    } else {
-      resetNewProduct()
-    }
-    setFieldErrors({})
-    setServerError(null)
-    setServerValidationErrors(undefined)
-    setCameraOpen(false)
-    setScanNotice('')
-    setCameraError('')
-  }, [productToEdit, isOpen])
 
   const validate = (): boolean => {
     const errors: Record<string, string> = {}
@@ -286,8 +272,8 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
     >
       <form onSubmit={e => void handleSubmit(e, !isEditing)} className="space-y-4">
         {/* Critical Stock Rule Callout */}
-        <div className="flex items-start gap-2.5 p-3 bg-blue-50 border border-blue-200 rounded-md text-xs text-blue-800">
-          <Info className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+        <div className="flex items-start gap-2.5 p-3 bg-brand-50 border border-brand-200 rounded-md text-xs text-brand-800">
+          <Info className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" />
           <div className="leading-relaxed">
             {isEditing ? (
               <span>

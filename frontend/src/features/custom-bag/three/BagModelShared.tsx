@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react'
+import { Suspense, useEffect, useMemo } from 'react'
 import { Text } from '@react-three/drei'
 import * as THREE from 'three'
 import {
@@ -92,19 +92,21 @@ export function BagBranding({ configuration, positions }: BagBrandingProps) {
         <LogoPlane source={configuration.logoImage} position={logoPosition} />
       )}
       {cleanCustomText && (
-        <Text
-          position={textPosition}
-          color={BRAND_TEXT_COLORS[configuration.textColor].hex}
-          fontSize={0.24}
-          maxWidth={1.8}
-          textAlign="center"
-          anchorX="center"
-          anchorY="middle"
-          renderOrder={3}
-          material-depthWrite={false}
-        >
-          {cleanCustomText}
-        </Text>
+        <Suspense fallback={null}>
+          <Text
+            position={textPosition}
+            color={BRAND_TEXT_COLORS[configuration.textColor].hex}
+            fontSize={0.24}
+            maxWidth={1.8}
+            textAlign="center"
+            anchorX="center"
+            anchorY="middle"
+            renderOrder={3}
+            material-depthWrite={false}
+          >
+            {cleanCustomText}
+          </Text>
+        </Suspense>
       )}
     </>
   )

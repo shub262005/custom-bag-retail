@@ -63,7 +63,7 @@ export const InventoryListPage: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [selectedProductForTx, setSelectedProductForTx] = useState<ProductResponse | null>(null)
 
-  const rawProducts = productsQuery.data || []
+  const rawProducts = useMemo(() => productsQuery.data ?? [], [productsQuery.data])
 
   // Compute live summary statistics from raw products
   const stats = useMemo(() => {
@@ -197,7 +197,7 @@ export const InventoryListPage: React.FC = () => {
                 setSearchInput(e.target.value)
                 setCurrentPage(1)
               }}
-              className="w-full pl-9 pr-8 py-1.5 text-xs sm:text-sm bg-white border border-slate-300 rounded-md focus:outline-hidden focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full pl-9 pr-8 py-1.5 text-xs sm:text-sm bg-white border border-slate-300 rounded-md focus:outline-hidden focus:ring-1 focus:ring-brand-500 focus:border-brand-500"
             />
             {searchInput && (
               <button
@@ -221,7 +221,7 @@ export const InventoryListPage: React.FC = () => {
                   setCategoryFilter(e.target.value)
                   setCurrentPage(1)
                 }}
-                className="text-xs bg-white border border-slate-300 rounded-md px-2.5 py-1.5 text-slate-700 focus:outline-hidden focus:ring-1 focus:ring-blue-500"
+                className="text-xs bg-white border border-slate-300 rounded-md px-2.5 py-1.5 text-slate-700 focus:outline-hidden focus:ring-1 focus:ring-brand-500"
               >
                 <option value="">All Categories</option>
                 {categories.map((c) => (
@@ -261,7 +261,7 @@ export const InventoryListPage: React.FC = () => {
               }}
               className={`px-2.5 py-1 rounded-full font-medium transition-colors select-none shrink-0 ${
                 stockFilter === tab.key
-                  ? 'bg-blue-600 text-white'
+                  ? 'bg-brand-600 text-white'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
@@ -408,7 +408,7 @@ export const InventoryListPage: React.FC = () => {
                                 ? 'Cannot perform transactions on inactive products'
                                 : 'Record Stock In, Stock Out, or Adjustment'
                             }
-                            leftIcon={<ArrowUpDown className="w-3.5 h-3.5 text-blue-600" />}
+                            leftIcon={<ArrowUpDown className="w-3.5 h-3.5 text-brand-600" />}
                           >
                             Move / Adjust
                           </Button>

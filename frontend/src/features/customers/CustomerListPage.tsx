@@ -119,7 +119,7 @@ export const CustomerListPage: React.FC = () => {
           title="Total Customers"
           value={totalCustomersCount}
           subtitle="Registered accounts"
-          icon={<Users className="w-5 h-5 text-blue-600" />}
+          icon={<Users className="w-5 h-5 text-brand-600" />}
         />
         <StatCard
           title="Total Outstanding Due"
@@ -160,7 +160,7 @@ export const CustomerListPage: React.FC = () => {
                   setCurrentPage(1)
                 }}
                 placeholder="Search by customer name, phone number or email..."
-                className="w-full rounded-md border border-slate-300 text-sm text-slate-900 bg-white pl-8 pr-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500"
+                className="w-full rounded-md border border-slate-300 text-sm text-slate-900 bg-white pl-8 pr-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-500"
               />
             </div>
           </div>
@@ -177,7 +177,7 @@ export const CustomerListPage: React.FC = () => {
                 setStatusFilter(e.target.value)
                 setCurrentPage(1)
               }}
-              className="w-full rounded-md border border-slate-300 text-sm text-slate-900 bg-white px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500"
+              className="w-full rounded-md border border-slate-300 text-sm text-slate-900 bg-white px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-500"
             >
               <option value="">All Statuses</option>
               <option value="ACTIVE">Active</option>
@@ -260,7 +260,7 @@ export const CustomerListPage: React.FC = () => {
                     <TableCell className="font-semibold text-slate-900">
                       <Link
                         to={`/customers/${cust.id}`}
-                        className="hover:underline text-blue-600 hover:text-blue-800"
+                        className="hover:underline text-brand-600 hover:text-brand-800"
                       >
                         {cust.name}
                       </Link>
@@ -327,7 +327,7 @@ export const CustomerListPage: React.FC = () => {
                           size="sm"
                           variant="ghost"
                           onClick={() => openEditModal(cust)}
-                          className="p-1.5 text-slate-600 hover:text-blue-600"
+                          className="p-1.5 text-slate-600 hover:text-brand-600"
                           title="Edit Details"
                         >
                           <Edit2 className="w-3.5 h-3.5" />

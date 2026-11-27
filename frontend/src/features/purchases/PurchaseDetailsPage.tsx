@@ -236,7 +236,7 @@ export const PurchaseDetailsPage: React.FC = () => {
         <Card>
           <CardHeader className="pb-3 border-b border-slate-100">
             <div className="flex items-center gap-2">
-              <Building2 className="w-4 h-4 text-blue-600" />
+              <Building2 className="w-4 h-4 text-brand-600" />
               <CardTitle className="text-sm font-semibold">Vendor Details</CardTitle>
             </div>
           </CardHeader>
@@ -264,7 +264,7 @@ export const PurchaseDetailsPage: React.FC = () => {
         <Card>
           <CardHeader className="pb-3 border-b border-slate-100">
             <div className="flex items-center gap-2">
-              <FileText className="w-4 h-4 text-blue-600" />
+              <FileText className="w-4 h-4 text-brand-600" />
               <CardTitle className="text-sm font-semibold">Invoice & Order Info</CardTitle>
             </div>
           </CardHeader>
@@ -302,7 +302,7 @@ export const PurchaseDetailsPage: React.FC = () => {
           <CardHeader className="pb-3 border-b border-slate-100">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <CreditCard className="w-4 h-4 text-blue-600" />
+                <CreditCard className="w-4 h-4 text-brand-600" />
                 <CardTitle className="text-sm font-semibold">Status & Balance</CardTitle>
               </div>
               <div className="flex items-center gap-1.5">
@@ -365,7 +365,7 @@ export const PurchaseDetailsPage: React.FC = () => {
       <Card>
         <CardHeader className="border-b border-slate-100 flex flex-row items-center justify-between">
           <div className="flex items-center gap-2">
-            <Package className="w-4 h-4 text-blue-600" />
+            <Package className="w-4 h-4 text-brand-600" />
             <CardTitle className="text-sm font-semibold">
               Purchase Items ({purchase.items.length} products, {totalUnits} total units)
             </CardTitle>
@@ -450,7 +450,7 @@ export const PurchaseDetailsPage: React.FC = () => {
 
               <div className="pt-3 border-t-2 border-slate-200 flex justify-between items-baseline">
                 <span className="text-sm font-bold text-slate-900">Grand Total</span>
-                <span className="text-lg font-bold text-blue-700">{formatINR(purchase.grandTotal)}</span>
+                <span className="text-lg font-bold text-brand-700">{formatINR(purchase.grandTotal)}</span>
               </div>
 
               <div className="pt-3 border-t border-dashed border-slate-200 space-y-2 text-xs">
@@ -472,7 +472,7 @@ export const PurchaseDetailsPage: React.FC = () => {
           <Card>
             <CardHeader className="border-b border-slate-100 flex flex-row items-center justify-between">
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-blue-600" />
+                <Clock className="w-4 h-4 text-brand-600" />
                 <CardTitle className="text-sm font-semibold">
                   Payment History ({purchase.payments.length})
                 </CardTitle>
@@ -538,7 +538,7 @@ export const PurchaseDetailsPage: React.FC = () => {
                               <Button
                                 variant="ghost"
                                 size="sm"
-                                className="p-1 h-7 w-7 text-slate-500 hover:text-blue-600"
+                                className="p-1 h-7 w-7 text-slate-500 hover:text-brand-600"
                                 title="Edit payment"
                                 onClick={() => handleOpenEditPayment(pmt)}
                               >

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { Modal } from '../../components/ui/Modal'
 import { Input } from '../../components/ui/Input'
 import { Select } from '../../components/ui/Select'
@@ -15,7 +15,12 @@ export interface CategoryFormModalProps {
   categoryToEdit?: CategoryResponse | null
 }
 
-export const CategoryFormModal: React.FC<CategoryFormModalProps> = ({
+export const CategoryFormModal: React.FC<CategoryFormModalProps> = (props) => {
+  if (!props.isOpen) return null
+  return <CategoryFormModalInner key={props.categoryToEdit?.id ?? 'new'} {...props} />
+}
+
+const CategoryFormModalInner: React.FC<CategoryFormModalProps> = ({
   isOpen,
   onClose,
   categoryToEdit,
@@ -24,24 +29,11 @@ export const CategoryFormModal: React.FC<CategoryFormModalProps> = ({
   const { createCategoryMutation, updateCategoryMutation } = useCategories()
   const toast = useToast()
 
-  const [name, setName] = useState('')
-  const [status, setStatus] = useState<CategoryStatus>('ACTIVE')
+  const [name, setName] = useState(categoryToEdit?.name ?? '')
+  const [status, setStatus] = useState<CategoryStatus>(categoryToEdit?.status ?? 'ACTIVE')
   const [nameError, setNameError] = useState<string | null>(null)
   const [serverError, setServerError] = useState<string | null>(null)
   const [serverValidationErrors, setServerValidationErrors] = useState<Record<string, string> | undefined>(undefined)
-
-  useEffect(() => {
-    if (categoryToEdit) {
-      setName(categoryToEdit.name)
-      setStatus(categoryToEdit.status)
-    } else {
-      setName('')
-      setStatus('ACTIVE')
-    }
-    setNameError(null)
-    setServerError(null)
-    setServerValidationErrors(undefined)
-  }, [categoryToEdit, isOpen])
 
   const validate = (): boolean => {
     setNameError(null)

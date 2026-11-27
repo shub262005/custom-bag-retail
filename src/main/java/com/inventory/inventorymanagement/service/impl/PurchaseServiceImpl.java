@@ -5,6 +5,7 @@ import com.inventory.inventorymanagement.entity.*;
 import com.inventory.inventorymanagement.exception.DuplicateResourceException;
 import com.inventory.inventorymanagement.exception.ResourceNotFoundException;
 import com.inventory.inventorymanagement.repository.*;
+import com.inventory.inventorymanagement.service.DiscountCalculator;
 import com.inventory.inventorymanagement.service.InventoryTransactionService;
 import com.inventory.inventorymanagement.service.PurchaseNumberGenerator;
 import com.inventory.inventorymanagement.service.PurchaseService;
@@ -97,7 +98,7 @@ public class PurchaseServiceImpl implements PurchaseService {
         }
         subtotal = subtotal.setScale(2, RoundingMode.HALF_UP);
 
-        BigDecimal[] discountValues = calculateDiscount(subtotal, request.getDiscountPercentage(), request.getDiscountAmount());
+        BigDecimal[] discountValues = DiscountCalculator.calculate(subtotal, request.getDiscountPercentage(), request.getDiscountAmount());
         BigDecimal discountPercentage = discountValues[0];
         BigDecimal discountAmount = discountValues[1];
 
@@ -300,7 +301,7 @@ public class PurchaseServiceImpl implements PurchaseService {
         }
         subtotal = subtotal.setScale(2, RoundingMode.HALF_UP);
 
-        BigDecimal[] discountValues = calculateDiscount(subtotal, request.getDiscountPercentage(), request.getDiscountAmount());
+        BigDecimal[] discountValues = DiscountCalculator.calculate(subtotal, request.getDiscountPercentage(), request.getDiscountAmount());
         BigDecimal discountPercentage = discountValues[0];
         BigDecimal discountAmount = discountValues[1];
 
@@ -553,39 +554,6 @@ public class PurchaseServiceImpl implements PurchaseService {
         purchase.removePayment(payment);
         Purchase saved = purchaseRepository.save(purchase);
         return PurchaseResponse.fromEntity(saved);
-    }
-
-    private BigDecimal[] calculateDiscount(BigDecimal subtotal, BigDecimal discountPercentage, BigDecimal discountAmount) {
-        if (discountPercentage != null && discountAmount != null) {
-            throw new IllegalArgumentException("Cannot provide both discount percentage and discount amount. Please provide only one.");
-        }
-
-        BigDecimal pct = BigDecimal.ZERO;
-        BigDecimal amt = BigDecimal.ZERO;
-
-        if (discountPercentage != null) {
-            pct = discountPercentage;
-            if (pct.compareTo(BigDecimal.ZERO) < 0) {
-                throw new IllegalArgumentException("Discount percentage cannot be negative");
-            }
-            if (pct.compareTo(BigDecimal.valueOf(100)) > 0) {
-                throw new IllegalArgumentException("Discount percentage cannot exceed 100%");
-            }
-            amt = subtotal.multiply(pct).divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
-        } else if (discountAmount != null) {
-            amt = discountAmount;
-            if (amt.compareTo(BigDecimal.ZERO) < 0) {
-                throw new IllegalArgumentException("Discount amount cannot be negative");
-            }
-            if (amt.compareTo(subtotal) > 0) {
-                throw new IllegalArgumentException("Discount amount cannot exceed subtotal");
-            }
-            pct = subtotal.compareTo(BigDecimal.ZERO) > 0
-                    ? amt.multiply(BigDecimal.valueOf(100)).divide(subtotal, 2, RoundingMode.HALF_UP)
-                    : BigDecimal.ZERO;
-        }
-
-        return new BigDecimal[]{pct.setScale(2, RoundingMode.HALF_UP), amt.setScale(2, RoundingMode.HALF_UP)};
     }
 
     private void updateProductLastPurchasePrice(Long productId) {

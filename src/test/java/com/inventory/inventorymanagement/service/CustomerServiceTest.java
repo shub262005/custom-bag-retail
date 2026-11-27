@@ -86,7 +86,7 @@ class CustomerServiceTest {
         sale.setPaymentStatus(PaymentStatus.PARTIALLY_PAID);
         sale.setCustomer(sampleCustomer);
 
-        when(saleRepository.findById(10L)).thenReturn(Optional.of(sale));
+        when(saleRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(sale));
 
         CustomerRepayment repayment = new CustomerRepayment(sampleCustomer, sale, new BigDecimal("1000.00"),
                 PaymentMethod.UPI, LocalDate.now(), "Part payment", "cashier@roopam.local");
@@ -116,7 +116,7 @@ class CustomerServiceTest {
         sale.setPaymentStatus(PaymentStatus.UNPAID);
         sale.setCustomer(sampleCustomer);
 
-        when(saleRepository.findById(10L)).thenReturn(Optional.of(sale));
+        when(saleRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(sale));
 
         CustomerRepayment repayment = new CustomerRepayment(sampleCustomer, sale, new BigDecimal("1000.00"),
                 PaymentMethod.CASH, LocalDate.now(), null, "cashier@roopam.local");
@@ -140,7 +140,7 @@ class CustomerServiceTest {
         sale.setId(10L);
         sale.setDueAmount(new BigDecimal("500.00"));
         sale.setCustomer(sampleCustomer);
-        when(saleRepository.findById(10L)).thenReturn(Optional.of(sale));
+        when(saleRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(sale));
 
         CustomerRepaymentRequest req = new CustomerRepaymentRequest(1L, 10L, new BigDecimal("600.00"),
                 PaymentMethod.CASH, LocalDate.now(), null);
@@ -155,7 +155,7 @@ class CustomerServiceTest {
         sale.setStatus(SaleStatus.CANCELLED);
         sale.setDueAmount(new BigDecimal("500.00"));
         sale.setCustomer(sampleCustomer);
-        when(saleRepository.findById(10L)).thenReturn(Optional.of(sale));
+        when(saleRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(sale));
 
         CustomerRepaymentRequest req = new CustomerRepaymentRequest(1L, 10L, new BigDecimal("100.00"),
                 PaymentMethod.CASH, LocalDate.now(), null);
@@ -172,7 +172,7 @@ class CustomerServiceTest {
         sale.setStatus(SaleStatus.COMPLETED);
         sale.setDueAmount(new BigDecimal("500.00"));
         sale.setCustomer(otherCustomer);
-        when(saleRepository.findById(10L)).thenReturn(Optional.of(sale));
+        when(saleRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(sale));
 
         CustomerRepaymentRequest req = new CustomerRepaymentRequest(1L, 10L, new BigDecimal("100.00"),
                 PaymentMethod.CASH, LocalDate.now(), null);
@@ -189,7 +189,7 @@ class CustomerServiceTest {
         sale.setDueAmount(new BigDecimal("300.00"));
         sale.setCustomer(sampleCustomer);
 
-        when(customerRepository.findById(1L)).thenReturn(Optional.of(sampleCustomer));
+        when(customerRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(sampleCustomer));
         when(saleRepository.findByCustomerId(1L)).thenReturn(List.of(sale));
 
         CustomerRepaymentRequest req = new CustomerRepaymentRequest(1L, null, new BigDecimal("500.00"),
@@ -207,6 +207,29 @@ class CustomerServiceTest {
 
         assertEquals("Rahul Sharma", result.getName());
         verify(customerRepository, never()).save(any());
+    }
+
+    @Test
+    void getCustomers_UsesBatchStatsQueries() {
+        Customer secondCustomer = new Customer(2L, "Anita Verma", "9123456780", null, null, CustomerStatus.ACTIVE);
+        when(customerRepository.findWithFilters(null, null)).thenReturn(List.of(sampleCustomer, secondCustomer));
+        when(saleRepository.getCustomerSalesStatsByCustomerIds(List.of(1L, 2L))).thenReturn(List.<Object[]>of(
+                new Object[]{1L, 3L, new BigDecimal("5000.00"), new BigDecimal("3500.00"), new BigDecimal("1500.00")}
+        ));
+        when(repaymentRepository.getTotalRepaidByCustomerIds(List.of(1L, 2L))).thenReturn(List.<Object[]>of(
+                new Object[]{1L, new BigDecimal("1000.00")}
+        ));
+
+        List<CustomerResponse> result = customerService.getCustomers(null, null);
+
+        assertEquals(2, result.size());
+        assertEquals(3L, result.get(0).getTotalPurchasesCount());
+        assertEquals(new BigDecimal("1500.00"), result.get(0).getTotalDueAmount());
+        assertEquals(new BigDecimal("1000.00"), result.get(0).getTotalRepaidAmount());
+        assertEquals(0L, result.get(1).getTotalPurchasesCount());
+        verify(saleRepository, times(1)).getCustomerSalesStatsByCustomerIds(List.of(1L, 2L));
+        verify(repaymentRepository, times(1)).getTotalRepaidByCustomerIds(List.of(1L, 2L));
+        verify(saleRepository, never()).getCustomerSalesStats(anyLong());
     }
 }
 

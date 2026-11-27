@@ -59,7 +59,7 @@ export function SalesListPage() {
         return (
           <React.Fragment key={sale.id}>
             <TableRow className={isExpanded ? 'bg-slate-50/70' : undefined}>
-              <TableCell><Link className="font-semibold text-blue-700 hover:underline" to={`/sales/${sale.id}`}>{sale.saleNumber}</Link></TableCell>
+              <TableCell><Link className="font-semibold text-brand-700 hover:underline" to={`/sales/${sale.id}`}>{sale.saleNumber}</Link></TableCell>
               <TableCell>{formatDate(sale.saleDate)}</TableCell>
               <TableCell>
                 <button
@@ -85,7 +85,7 @@ export function SalesListPage() {
               <TableCell><Badge variant={sale.status === 'CANCELLED' ? 'danger' : 'success'}>{sale.status === 'CANCELLED' ? 'Cancelled' : 'Completed'}</Badge></TableCell>
               <TableCell>
                 <div className="flex items-center gap-2">
-                  <Link className="text-blue-700 hover:underline font-medium text-xs" to={`/sales/${sale.id}`}>View</Link>
+                  <Link className="text-brand-700 hover:underline font-medium text-xs" to={`/sales/${sale.id}`}>View</Link>
                   <button
                     type="button"
                     onClick={() => setSelectedInvoiceSale(sale)}
@@ -194,7 +194,7 @@ export function SalesListPage() {
                         </Button>
                         <Link
                           to={`/sales/${sale.id}`}
-                          className="inline-flex items-center gap-1 font-semibold text-blue-600 hover:text-blue-800 hover:underline"
+                          className="inline-flex items-center gap-1 font-semibold text-brand-600 hover:text-brand-800 hover:underline"
                         >
                           Full Details <ExternalLink className="w-3 h-3" />
                         </Link>

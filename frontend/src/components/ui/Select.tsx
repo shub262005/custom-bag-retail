@@ -31,7 +31,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           className={`w-full rounded-md border text-sm text-slate-900 bg-white py-2 px-3 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed ${
             error
               ? 'border-red-300 focus:border-red-500 focus:ring-red-200'
-              : 'border-slate-300 focus:border-blue-500 focus:ring-blue-100'
+              : 'border-slate-300 focus:border-brand-500 focus:ring-brand-100'
           } ${className}`}
           {...props}
         >

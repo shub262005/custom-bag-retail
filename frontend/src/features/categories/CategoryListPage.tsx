@@ -114,7 +114,7 @@ export const CategoryListPage: React.FC = () => {
               onClick={() => setStatusFilter('')}
               className={`px-3 py-1.5 text-xs font-medium border rounded-l-md transition-colors ${
                 statusFilter === ''
-                  ? 'bg-blue-600 text-white border-blue-600'
+                  ? 'bg-brand-600 text-white border-brand-600'
                   : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
               }`}
             >
@@ -125,7 +125,7 @@ export const CategoryListPage: React.FC = () => {
               onClick={() => setStatusFilter('ACTIVE')}
               className={`px-3 py-1.5 text-xs font-medium border-t border-b transition-colors ${
                 statusFilter === 'ACTIVE'
-                  ? 'bg-blue-600 text-white border-blue-600'
+                  ? 'bg-brand-600 text-white border-brand-600'
                   : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
               }`}
             >
@@ -136,7 +136,7 @@ export const CategoryListPage: React.FC = () => {
               onClick={() => setStatusFilter('INACTIVE')}
               className={`px-3 py-1.5 text-xs font-medium border rounded-r-md transition-colors ${
                 statusFilter === 'INACTIVE'
-                  ? 'bg-blue-600 text-white border-blue-600'
+                  ? 'bg-brand-600 text-white border-brand-600'
                   : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
               }`}
             >

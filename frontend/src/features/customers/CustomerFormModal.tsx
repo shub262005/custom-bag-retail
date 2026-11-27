@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { Modal } from '../../components/ui/Modal'
 import { Button } from '../../components/ui/Button'
 import { Input } from '../../components/ui/Input'
@@ -16,7 +16,12 @@ interface CustomerFormModalProps {
   onSuccess?: (saved: CustomerResponse) => void
 }
 
-export const CustomerFormModal: React.FC<CustomerFormModalProps> = ({
+export const CustomerFormModal: React.FC<CustomerFormModalProps> = (props) => {
+  if (!props.isOpen) return null
+  return <CustomerFormModalInner key={props.customer?.id ?? 'new'} {...props} />
+}
+
+const CustomerFormModalInner: React.FC<CustomerFormModalProps> = ({
   isOpen,
   onClose,
   customer,
@@ -27,34 +32,14 @@ export const CustomerFormModal: React.FC<CustomerFormModalProps> = ({
   const updateMutation = useUpdateCustomer()
   const isEditing = Boolean(customer?.id)
 
-  const [name, setName] = useState('')
-  const [phone, setPhone] = useState('')
-  const [email, setEmail] = useState('')
-  const [address, setAddress] = useState('')
-  const [status, setStatus] = useState<CustomerStatus>('ACTIVE')
+  const [name, setName] = useState(customer?.name || '')
+  const [phone, setPhone] = useState(customer?.phone || '')
+  const [email, setEmail] = useState(customer?.email || '')
+  const [address, setAddress] = useState(customer?.address || '')
+  const [status, setStatus] = useState<CustomerStatus>(customer?.status || 'ACTIVE')
 
   const [error, setError] = useState('')
   const [fieldErrors, setFieldErrors] = useState<Record<string, string> | undefined>()
-
-  useEffect(() => {
-    if (isOpen) {
-      if (customer) {
-        setName(customer.name || '')
-        setPhone(customer.phone || '')
-        setEmail(customer.email || '')
-        setAddress(customer.address || '')
-        setStatus(customer.status || 'ACTIVE')
-      } else {
-        setName('')
-        setPhone('')
-        setEmail('')
-        setAddress('')
-        setStatus('ACTIVE')
-      }
-      setError('')
-      setFieldErrors(undefined)
-    }
-  }, [isOpen, customer])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -156,7 +141,7 @@ export const CustomerFormModal: React.FC<CustomerFormModalProps> = ({
             value={address}
             onChange={(e) => setAddress(e.target.value)}
             placeholder="e.g. Shop 4, Station Road, Pune"
-            className="w-full rounded-md border border-slate-300 text-sm text-slate-900 bg-white px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500"
+            className="w-full rounded-md border border-slate-300 text-sm text-slate-900 bg-white px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-500"
           />
         </div>
 

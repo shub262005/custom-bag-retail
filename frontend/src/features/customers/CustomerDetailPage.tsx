@@ -78,7 +78,7 @@ export const CustomerDetailPage: React.FC = () => {
   if (isCustomerError || !customer) {
     return (
       <div className="space-y-4">
-        <Link to="/customers" className="inline-flex items-center gap-1.5 text-sm text-blue-600 hover:underline">
+        <Link to="/customers" className="inline-flex items-center gap-1.5 text-sm text-brand-600 hover:underline">
           <ArrowLeft className="w-4 h-4" /> Back to Customers
         </Link>
         <ErrorAlert
@@ -152,7 +152,7 @@ export const CustomerDetailPage: React.FC = () => {
             {customer.email && (
               <div className="flex items-center gap-2.5 text-slate-700">
                 <Mail className="w-4 h-4 text-slate-400 shrink-0" />
-                <a href={`mailto:${customer.email}`} className="text-blue-600 hover:underline">
+                <a href={`mailto:${customer.email}`} className="text-brand-600 hover:underline">
                   {customer.email}
                 </a>
               </div>
@@ -172,7 +172,7 @@ export const CustomerDetailPage: React.FC = () => {
 
         {/* Ledger Overview Cards */}
         <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <Card className="shadow-2xs p-4 flex flex-col justify-between border-l-4 border-l-blue-500">
+          <Card className="shadow-2xs p-4 flex flex-col justify-between border-l-4 border-l-brand-500">
             <div>
               <p className="text-xs font-medium text-slate-500">Total Billed</p>
               <p className="text-xl font-bold text-slate-900 mt-1">{formatINR(customer.totalPurchasesAmount)}</p>
@@ -221,7 +221,7 @@ export const CustomerDetailPage: React.FC = () => {
             onClick={() => setActiveTab('sales')}
             className={`py-2.5 px-1 inline-flex items-center gap-2 border-b-2 font-medium text-sm transition-colors ${
               activeTab === 'sales'
-                ? 'border-blue-600 text-blue-600 font-semibold'
+                ? 'border-brand-600 text-brand-600 font-semibold'
                 : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'
             }`}
           >
@@ -234,7 +234,7 @@ export const CustomerDetailPage: React.FC = () => {
             onClick={() => setActiveTab('repayments')}
             className={`py-2.5 px-1 inline-flex items-center gap-2 border-b-2 font-medium text-sm transition-colors ${
               activeTab === 'repayments'
-                ? 'border-blue-600 text-blue-600 font-semibold'
+                ? 'border-brand-600 text-brand-600 font-semibold'
                 : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'
             }`}
           >
@@ -283,7 +283,7 @@ export const CustomerDetailPage: React.FC = () => {
 
                     return (
                       <TableRow key={sale.id}>
-                        <TableCell className="font-mono font-medium text-blue-600">
+                        <TableCell className="font-mono font-medium text-brand-600">
                           <Link to={`/sales/${sale.id}`} className="hover:underline">
                             {sale.saleNumber}
                           </Link>
@@ -315,7 +315,7 @@ export const CustomerDetailPage: React.FC = () => {
                           )}
                         </TableCell>
                         <TableCell className="text-right">
-                          <Link to={`/sales/${sale.id}`} className="text-xs text-blue-600 hover:underline">
+                          <Link to={`/sales/${sale.id}`} className="text-xs text-brand-600 hover:underline">
                             View Sale
                           </Link>
                         </TableCell>
@@ -377,7 +377,7 @@ export const CustomerDetailPage: React.FC = () => {
                       </TableCell>
                       <TableCell className="font-mono text-xs">
                         {rep.saleNumber ? (
-                          <Link to={`/sales/${rep.saleId}`} className="text-blue-600 hover:underline">
+                          <Link to={`/sales/${rep.saleId}`} className="text-brand-600 hover:underline">
                             {rep.saleNumber}
                           </Link>
                         ) : (

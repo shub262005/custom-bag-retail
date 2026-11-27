@@ -120,7 +120,7 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({
         setTimeout(() => {
           try {
             iframe.remove()
-          } catch (_) {}
+          } catch {}
         }, 1500)
       }
     }

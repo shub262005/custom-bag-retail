@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react'
+import React, { useState, useMemo } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { PageHeader } from '../../components/layout/PageHeader'
 import {
@@ -114,43 +114,41 @@ export const PurchaseFormPage: React.FC<PurchaseFormPageProps> = ({ mode = 'crea
   const [isDataInitialized, setIsDataInitialized] = useState(false)
 
   // Pre-populate form state when in edit mode
-  useEffect(() => {
-    if (mode === 'edit' && existingPurchase && !isDataInitialized) {
-      if (existingPurchase.supplier?.id) {
-        setSupplierId(String(existingPurchase.supplier.id))
-      }
-      setPurchaseDate(existingPurchase.purchaseDate)
-      setInvoiceNumber(existingPurchase.invoiceNumber || '')
-      setInvoiceDate(existingPurchase.invoiceDate || '')
-      setNotes(existingPurchase.notes || '')
-      setTaxRate(String(existingPurchase.taxRate || '0'))
-
-      // Discount mode
-      if (existingPurchase.discountPercentage != null && existingPurchase.discountPercentage > 0) {
-        setDiscountMode('PERCENTAGE')
-        setDiscountValue(String(existingPurchase.discountPercentage))
-      } else if (existingPurchase.discountAmount != null && existingPurchase.discountAmount > 0) {
-        setDiscountMode('FIXED')
-        setDiscountValue(String(existingPurchase.discountAmount))
-      } else {
-        setDiscountMode('NONE')
-        setDiscountValue('')
-      }
-
-      // Line items
-      if (existingPurchase.items.length > 0) {
-        setItems(
-          existingPurchase.items.map((it, idx) => ({
-            tempId: `row-${it.id || idx}`,
-            productId: String(it.productId),
-            quantity: String(it.quantity),
-            purchasePrice: String(it.purchasePrice),
-          }))
-        )
-      }
-      setIsDataInitialized(true)
+  if (mode === 'edit' && existingPurchase && !isDataInitialized) {
+    if (existingPurchase.supplier?.id) {
+      setSupplierId(String(existingPurchase.supplier.id))
     }
-  }, [mode, existingPurchase, isDataInitialized])
+    setPurchaseDate(existingPurchase.purchaseDate)
+    setInvoiceNumber(existingPurchase.invoiceNumber || '')
+    setInvoiceDate(existingPurchase.invoiceDate || '')
+    setNotes(existingPurchase.notes || '')
+    setTaxRate(String(existingPurchase.taxRate || '0'))
+
+    // Discount mode
+    if (existingPurchase.discountPercentage != null && existingPurchase.discountPercentage > 0) {
+      setDiscountMode('PERCENTAGE')
+      setDiscountValue(String(existingPurchase.discountPercentage))
+    } else if (existingPurchase.discountAmount != null && existingPurchase.discountAmount > 0) {
+      setDiscountMode('FIXED')
+      setDiscountValue(String(existingPurchase.discountAmount))
+    } else {
+      setDiscountMode('NONE')
+      setDiscountValue('')
+    }
+
+    // Line items
+    if (existingPurchase.items.length > 0) {
+      setItems(
+        existingPurchase.items.map((it, idx) => ({
+          tempId: `row-${it.id || idx}`,
+          productId: String(it.productId),
+          quantity: String(it.quantity),
+          purchasePrice: String(it.purchasePrice),
+        }))
+      )
+    }
+    setIsDataInitialized(true)
+  }
 
   // Map of currently selected product IDs to prevent duplicates across rows
   const selectedProductIds = useMemo(() => {
@@ -560,7 +558,7 @@ export const PurchaseFormPage: React.FC<PurchaseFormPageProps> = ({ mode = 'crea
             <Card>
               <CardHeader>
                 <div className="flex items-center gap-2">
-                  <Receipt className="w-4 h-4 text-blue-600" />
+                  <Receipt className="w-4 h-4 text-brand-600" />
                   <CardTitle>Vendor &amp; Invoice Details</CardTitle>
                 </div>
                 <CardDescription>Specify the supplier, invoice details, and date of procurement.</CardDescription>
@@ -642,7 +640,7 @@ export const PurchaseFormPage: React.FC<PurchaseFormPageProps> = ({ mode = 'crea
               <CardHeader className="flex flex-row items-center justify-between pb-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <ShoppingCart className="w-4 h-4 text-blue-600" />
+                    <ShoppingCart className="w-4 h-4 text-brand-600" />
                     <CardTitle>Purchase Items</CardTitle>
                   </div>
                   <CardDescription>
@@ -703,7 +701,7 @@ export const PurchaseFormPage: React.FC<PurchaseFormPageProps> = ({ mode = 'crea
                               disabled={isPending}
                               className={`w-full text-xs rounded-md border ${
                                 prodErr ? 'border-red-400 bg-red-50/30' : 'border-slate-300'
-                              } bg-white px-2.5 py-2 shadow-xs focus:outline-none focus:ring-1 focus:ring-blue-500`}
+                              } bg-white px-2.5 py-2 shadow-xs focus:outline-none focus:ring-1 focus:ring-brand-500`}
                             >
                               <option value="">— Select Product —</option>
                               {activeProducts.map((p) => {
@@ -740,7 +738,7 @@ export const PurchaseFormPage: React.FC<PurchaseFormPageProps> = ({ mode = 'crea
                               disabled={isPending}
                               className={`w-full text-xs rounded-md border ${
                                 qtyErr ? 'border-red-400 bg-red-50/30' : 'border-slate-300'
-                              } bg-white px-2.5 py-2 shadow-xs focus:outline-none focus:ring-1 focus:ring-blue-500`}
+                              } bg-white px-2.5 py-2 shadow-xs focus:outline-none focus:ring-1 focus:ring-brand-500`}
                             />
                             {qtyErr && (
                               <p className="text-[11px] text-red-600 mt-1">{qtyErr}</p>
@@ -761,7 +759,7 @@ export const PurchaseFormPage: React.FC<PurchaseFormPageProps> = ({ mode = 'crea
                               disabled={isPending}
                               className={`w-full text-xs rounded-md border ${
                                 priceErr ? 'border-red-400 bg-red-50/30' : 'border-slate-300'
-                              } bg-white px-2.5 py-2 shadow-xs focus:outline-none focus:ring-1 focus:ring-blue-500`}
+                              } bg-white px-2.5 py-2 shadow-xs focus:outline-none focus:ring-1 focus:ring-brand-500`}
                             />
                             {priceErr && (
                               <p className="text-[11px] text-red-600 mt-1">{priceErr}</p>
@@ -814,7 +812,7 @@ export const PurchaseFormPage: React.FC<PurchaseFormPageProps> = ({ mode = 'crea
                         }}
                         className={`flex-1 py-1 rounded font-medium transition-colors ${
                           discountMode === 'NONE'
-                            ? 'bg-white shadow-xs text-blue-700 font-semibold'
+                            ? 'bg-white shadow-xs text-brand-700 font-semibold'
                             : 'text-slate-600 hover:text-slate-900'
                         }`}
                       >
@@ -825,7 +823,7 @@ export const PurchaseFormPage: React.FC<PurchaseFormPageProps> = ({ mode = 'crea
                         onClick={() => setDiscountMode('PERCENTAGE')}
                         className={`flex-1 py-1 rounded font-medium transition-colors ${
                           discountMode === 'PERCENTAGE'
-                            ? 'bg-white shadow-xs text-blue-700 font-semibold'
+                            ? 'bg-white shadow-xs text-brand-700 font-semibold'
                             : 'text-slate-600 hover:text-slate-900'
                         }`}
                       >
@@ -836,7 +834,7 @@ export const PurchaseFormPage: React.FC<PurchaseFormPageProps> = ({ mode = 'crea
                         onClick={() => setDiscountMode('FIXED')}
                         className={`flex-1 py-1 rounded font-medium transition-colors ${
                           discountMode === 'FIXED'
-                            ? 'bg-white shadow-xs text-blue-700 font-semibold'
+                            ? 'bg-white shadow-xs text-brand-700 font-semibold'
                             : 'text-slate-600 hover:text-slate-900'
                         }`}
                       >
@@ -890,7 +888,7 @@ export const PurchaseFormPage: React.FC<PurchaseFormPageProps> = ({ mode = 'crea
               <Card>
                 <CardHeader>
                   <div className="flex items-center gap-2">
-                    <CreditCard className="w-4 h-4 text-blue-600" />
+                    <CreditCard className="w-4 h-4 text-brand-600" />
                     <CardTitle>Initial Payment (Optional)</CardTitle>
                   </div>
                   <CardDescription>
@@ -1009,7 +1007,7 @@ export const PurchaseFormPage: React.FC<PurchaseFormPageProps> = ({ mode = 'crea
 
                 <div className="pt-3 border-t-2 border-slate-200 flex justify-between items-baseline">
                   <span className="text-sm font-bold text-slate-900">Grand Total</span>
-                  <span className="text-xl font-bold text-blue-700">{formatINR(grandTotal)}</span>
+                  <span className="text-xl font-bold text-brand-700">{formatINR(grandTotal)}</span>
                 </div>
 
                 {/* In edit mode, show existing paid amount if any */}

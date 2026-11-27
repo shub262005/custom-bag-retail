@@ -5,10 +5,10 @@ import { useAuth } from '../../hooks/useAuth'
 import { storefrontConfig } from '../../config/storefrontConfig'
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
-  `inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-all duration-150 select-none ${
+  `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-150 select-none ${
     isActive
-      ? 'bg-brand-700 text-white shadow-sm shadow-brand-950/20'
-      : 'text-slate-700 hover:text-brand-800 hover:bg-white hover:shadow-2xs'
+      ? 'bg-brand-50 text-brand-800 font-semibold'
+      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
   }`
 
 export function CustomerLayout() {
@@ -46,7 +46,7 @@ export function CustomerLayout() {
           </Link>
 
           <nav
-            className="hidden items-center gap-1.5 rounded-2xl border border-slate-200/90 bg-slate-100/90 p-1 shadow-2xs md:flex"
+            className="hidden items-center gap-1 md:flex"
             aria-label="Customer navigation"
           >
             <NavLink to="/home" className={navClass}>

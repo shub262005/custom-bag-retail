@@ -103,7 +103,7 @@ export const ReportsView: React.FC = () => {
           onClick={() => setActiveTab('summary')}
           className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 whitespace-nowrap transition-colors ${
             activeTab === 'summary'
-              ? 'border-blue-600 text-blue-700 font-semibold'
+              ? 'border-brand-600 text-brand-700 font-semibold'
               : 'border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300'
           }`}
         >
@@ -116,7 +116,7 @@ export const ReportsView: React.FC = () => {
           onClick={() => setActiveTab('products')}
           className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 whitespace-nowrap transition-colors ${
             activeTab === 'products'
-              ? 'border-blue-600 text-blue-700 font-semibold'
+              ? 'border-brand-600 text-brand-700 font-semibold'
               : 'border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300'
           }`}
         >
@@ -129,7 +129,7 @@ export const ReportsView: React.FC = () => {
           onClick={() => setActiveTab('categories')}
           className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 whitespace-nowrap transition-colors ${
             activeTab === 'categories'
-              ? 'border-blue-600 text-blue-700 font-semibold'
+              ? 'border-brand-600 text-brand-700 font-semibold'
               : 'border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300'
           }`}
         >
@@ -142,7 +142,7 @@ export const ReportsView: React.FC = () => {
           onClick={() => setActiveTab('payments')}
           className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 whitespace-nowrap transition-colors ${
             activeTab === 'payments'
-              ? 'border-blue-600 text-blue-700 font-semibold'
+              ? 'border-brand-600 text-brand-700 font-semibold'
               : 'border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300'
           }`}
         >
@@ -155,7 +155,7 @@ export const ReportsView: React.FC = () => {
           onClick={() => setActiveTab('cancelled')}
           className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 whitespace-nowrap transition-colors ${
             activeTab === 'cancelled'
-              ? 'border-blue-600 text-blue-700 font-semibold'
+              ? 'border-brand-600 text-brand-700 font-semibold'
               : 'border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300'
           }`}
         >
@@ -220,7 +220,7 @@ export const ReportsView: React.FC = () => {
             <input
               type="date"
               aria-label="Start date"
-              className="w-full text-xs border border-slate-300 rounded-md px-2.5 py-1.5 focus:outline-hidden focus:border-blue-500 bg-white"
+              className="w-full text-xs border border-slate-300 rounded-md px-2.5 py-1.5 focus:outline-hidden focus:border-brand-500 bg-white"
               value={startDate}
               max={localToday()}
               onChange={(e) => {
@@ -236,7 +236,7 @@ export const ReportsView: React.FC = () => {
             <input
               type="date"
               aria-label="End date"
-              className="w-full text-xs border border-slate-300 rounded-md px-2.5 py-1.5 focus:outline-hidden focus:border-blue-500 bg-white"
+              className="w-full text-xs border border-slate-300 rounded-md px-2.5 py-1.5 focus:outline-hidden focus:border-brand-500 bg-white"
               value={endDate}
               max={localToday()}
               onChange={(e) => {
@@ -307,7 +307,7 @@ export const ReportsView: React.FC = () => {
                   title="Completed Transactions"
                   value={dateRangeQuery.data?.totalSalesCount ?? 0}
                   subtitle="Orders completed"
-                  icon={<Receipt className="w-5 h-5 text-blue-600" />}
+                  icon={<Receipt className="w-5 h-5 text-brand-600" />}
                 />
                 <StatCard
                   title="Period Start"
@@ -438,7 +438,7 @@ export const ReportsView: React.FC = () => {
       {/* Tab 2: Product Sales Report */}
       {activeTab === 'products' && (
         <div className="space-y-4">
-          <div className="flex items-start gap-2 p-3 bg-blue-50 border border-blue-200 rounded-lg text-xs text-blue-900">
+          <div className="flex items-start gap-2 p-3 bg-brand-50 border border-brand-200 rounded-lg text-xs text-brand-900">
             <Info className="w-4 h-4 shrink-0 mt-0.5" />
             <span>
               Product sales amounts are based on item line-totals before sale-level discounts. Cancelled sales are excluded.
@@ -526,7 +526,7 @@ export const ReportsView: React.FC = () => {
       {/* Tab 3: Category Sales Report */}
       {activeTab === 'categories' && (
         <div className="space-y-4">
-          <div className="flex items-start gap-2 p-3 bg-blue-50 border border-blue-200 rounded-lg text-xs text-blue-900">
+          <div className="flex items-start gap-2 p-3 bg-brand-50 border border-brand-200 rounded-lg text-xs text-brand-900">
             <Info className="w-4 h-4 shrink-0 mt-0.5" />
             <span>
               Category sales amounts are based on item line-totals before sale-level discounts. Cancelled sales are excluded.
@@ -725,7 +725,7 @@ export const ReportsView: React.FC = () => {
                               <TableCell>
                                 <Link
                                   to={`/sales/${row.saleId}`}
-                                  className="font-semibold text-blue-700 hover:underline"
+                                  className="font-semibold text-brand-700 hover:underline"
                                 >
                                   {row.saleNumber}
                                 </Link>

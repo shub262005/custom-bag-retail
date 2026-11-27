@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { Modal } from '../../components/ui/Modal'
 import { Input } from '../../components/ui/Input'
 import { Button } from '../../components/ui/Button'
@@ -25,7 +25,12 @@ interface FormEmailItem {
   label: string
 }
 
-export const SupplierFormModal: React.FC<SupplierFormModalProps> = ({
+export const SupplierFormModal: React.FC<SupplierFormModalProps> = (props) => {
+  if (!props.isOpen) return null
+  return <SupplierFormModalInner key={props.supplierToEdit?.id ?? 'new'} {...props} />
+}
+
+const SupplierFormModalInner: React.FC<SupplierFormModalProps> = ({
   isOpen,
   onClose,
   supplierToEdit,
@@ -35,50 +40,30 @@ export const SupplierFormModal: React.FC<SupplierFormModalProps> = ({
   const { createSupplierMutation, updateSupplierMutation } = useSuppliers()
 
   // Form states
-  const [name, setName] = useState('')
-  const [gstNumber, setGstNumber] = useState('')
-  const [address, setAddress] = useState('')
-  const [phones, setPhones] = useState<FormPhoneItem[]>([])
-  const [emails, setEmails] = useState<FormEmailItem[]>([])
+  const [name, setName] = useState(supplierToEdit?.name || '')
+  const [gstNumber, setGstNumber] = useState(supplierToEdit?.gstNumber || '')
+  const [address, setAddress] = useState(supplierToEdit?.address || '')
+  const [phones, setPhones] = useState<FormPhoneItem[]>(() =>
+    supplierToEdit?.phones && supplierToEdit.phones.length > 0
+      ? supplierToEdit.phones.map((p) => ({
+          phoneNumber: p.phoneNumber || '',
+          label: p.label || '',
+        }))
+      : []
+  )
+  const [emails, setEmails] = useState<FormEmailItem[]>(() =>
+    supplierToEdit?.emails && supplierToEdit.emails.length > 0
+      ? supplierToEdit.emails.map((e) => ({
+          email: e.email || '',
+          label: e.label || '',
+        }))
+      : []
+  )
 
   // Error states
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [serverError, setServerError] = useState<string | null>(null)
   const [serverValidationErrors, setServerValidationErrors] = useState<Record<string, string> | undefined>(undefined)
-
-  useEffect(() => {
-    if (supplierToEdit) {
-      setName(supplierToEdit.name || '')
-      setGstNumber(supplierToEdit.gstNumber || '')
-      setAddress(supplierToEdit.address || '')
-      setPhones(
-        supplierToEdit.phones && supplierToEdit.phones.length > 0
-          ? supplierToEdit.phones.map((p) => ({
-              phoneNumber: p.phoneNumber || '',
-              label: p.label || '',
-            }))
-          : []
-      )
-      setEmails(
-        supplierToEdit.emails && supplierToEdit.emails.length > 0
-          ? supplierToEdit.emails.map((e) => ({
-              email: e.email || '',
-              label: e.label || '',
-            }))
-          : []
-      )
-    } else {
-      setName('')
-      setGstNumber('')
-      setAddress('')
-      setPhones([])
-      setEmails([])
-    }
-
-    setFieldErrors({})
-    setServerError(null)
-    setServerValidationErrors(undefined)
-  }, [supplierToEdit, isOpen])
 
   const handleAddPhone = () => {
     setPhones((prev) => [...prev, { phoneNumber: '', label: '' }])
@@ -335,7 +320,7 @@ export const SupplierFormModal: React.FC<SupplierFormModalProps> = ({
               className={`w-full rounded-md border text-sm text-slate-900 placeholder:text-slate-400 bg-white p-2.5 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:bg-slate-50 disabled:cursor-not-allowed ${
                 fieldErrors.address || serverValidationErrors?.address
                   ? 'border-red-300 focus:border-red-500 focus:ring-red-200'
-                  : 'border-slate-300 focus:border-blue-500 focus:ring-blue-100'
+                  : 'border-slate-300 focus:border-brand-500 focus:ring-brand-100'
               }`}
             />
             {fieldErrors.address ? (

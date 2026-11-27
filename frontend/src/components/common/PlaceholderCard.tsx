@@ -20,7 +20,7 @@ export const PlaceholderCard: React.FC<PlaceholderCardProps> = ({
             Frontend foundation and routing are active. Business feature implementation is scheduled for the upcoming phase.
           </CardDescription>
         </div>
-        <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 bg-blue-50 text-blue-700 rounded-md border border-blue-200">
+        <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 bg-brand-50 text-brand-700 rounded-md border border-brand-200">
           <Layers className="w-3.5 h-3.5" />
           Phase 1 Foundation
         </span>
@@ -34,7 +34,7 @@ export const PlaceholderCard: React.FC<PlaceholderCardProps> = ({
             <ul className="space-y-1.5 font-mono text-xs text-slate-600 bg-slate-50 p-3 rounded-md border border-slate-200">
               {endpoints.map((ep, i) => (
                 <li key={i} className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0" />
                   <span>{ep}</span>
                 </li>
               ))}

@@ -66,7 +66,9 @@ function BackpackScene({ configuration }: BagPreview3DProps) {
         shadow-mapSize-height={1024}
       />
       <directionalLight intensity={1.1} position={[-4, 2, 3]} color="#dbeafe" />
-      <SelectedBagModel configuration={configuration} />
+      <React.Suspense fallback={null}>
+        <SelectedBagModel configuration={configuration} />
+      </React.Suspense>
       <ContactShadows position={[0, -2.35, 0]} opacity={0.3} scale={8} blur={2.4} far={5} />
       <OrbitControls
         makeDefault
@@ -88,7 +90,7 @@ export function BagPreview3D({ configuration }: BagPreview3DProps) {
     <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
       <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+          <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">
             Live preview
           </span>
           <h2 className="mt-0.5 text-lg font-bold text-slate-900">{template.label}</h2>

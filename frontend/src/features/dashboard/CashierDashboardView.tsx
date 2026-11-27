@@ -30,7 +30,7 @@ export function CashierDashboardView() {
       : <>
         <p className="text-xs text-slate-500">Snapshot for {formatDate(dashboard.data.date)}</p>
         <section className="grid gap-4 sm:grid-cols-3" aria-label="Cashier sales summary">
-          <StatCard title="Completed Sales" value={dashboard.data.todayCompletedSalesCount} subtitle="Today" icon={<ShoppingCart className="h-5 w-5 text-blue-600" />} />
+          <StatCard title="Completed Sales" value={dashboard.data.todayCompletedSalesCount} subtitle="Today" icon={<ShoppingCart className="h-5 w-5 text-brand-600" />} />
           <StatCard title="Sales Amount" value={formatINR(dashboard.data.todayCompletedSalesAmount)} subtitle="Completed sales" icon={<IndianRupee className="h-5 w-5 text-emerald-600" />} />
           <StatCard title="Cancelled Sales" value={dashboard.data.todayCancelledSalesCount} subtitle="View only" icon={<XCircle className="h-5 w-5 text-red-600" />} />
         </section>

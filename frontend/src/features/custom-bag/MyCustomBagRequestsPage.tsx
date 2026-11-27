@@ -9,7 +9,7 @@ import { BAG_TEMPLATES } from './three/bagTemplates'
 import { CustomBagStatusBadge } from './CustomBagStatusBadge'
 import { useMyCustomBagRequests } from './useMyCustomBagRequests'
 
-const actionClass = 'inline-flex items-center gap-2 rounded-md bg-blue-600 px-3.5 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700'
+const actionClass = 'inline-flex items-center gap-2 rounded-md bg-brand-600 px-3.5 py-2 text-sm font-medium text-white shadow-sm hover:bg-brand-700'
 const label = (value: string) => value.replaceAll('_', ' ').toLowerCase().replace(/^./, c => c.toUpperCase())
 
 export function MyCustomBagRequestsPage() {
@@ -29,7 +29,7 @@ export function MyCustomBagRequestsPage() {
         <div className="flex items-start justify-between gap-4"><div><p className="text-xs font-medium text-slate-500">Request Number</p><h2 className="font-bold text-slate-900">{request.requestNumber}</h2></div><CustomBagStatusBadge status={request.status} /></div>
         <div className="mt-5 flex gap-4"><span className="h-12 w-12 shrink-0 rounded-lg border border-slate-200" style={{ backgroundColor: BAG_COLOR_PALETTE[request.bodyColor].hex }} aria-label={`${label(request.bodyColor)} body color`} />
           <dl className="grid flex-1 grid-cols-2 gap-x-4 gap-y-2 text-sm"><div><dt className="text-xs text-slate-500">Bag</dt><dd>{BAG_TEMPLATES[request.bagType].label}</dd></div><div><dt className="text-xs text-slate-500">Material</dt><dd>{label(request.material)}</dd></div><div><dt className="text-xs text-slate-500">Estimated Price</dt><dd className="font-semibold">{formatINR(request.estimatedPrice)}</dd></div><div><dt className="text-xs text-slate-500">Submitted</dt><dd>{formatDate(request.createdAt)}</dd></div></dl>
-        </div><Link to={`/my-custom-bags/${request.id}`} className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-700">View Details <ArrowRight className="h-4 w-4" /></Link>
+        </div><Link to={`/my-custom-bags/${request.id}`} className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-700">View Details <ArrowRight className="h-4 w-4" /></Link>
       </article>)}
     </div>}
   </div>

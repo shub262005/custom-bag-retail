@@ -48,46 +48,40 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, onToggleCollapse 
   const isInventoryActive = location.pathname.startsWith('/inventory')
 
   const navItemClass = ({ isActive }: { isActive: boolean }) =>
-    `group relative flex items-center ${
-      isCollapsed ? 'justify-center p-2' : 'gap-2.5 px-2.5 py-2'
-    } text-xs rounded-xl font-medium transition-all duration-150 select-none ${
+    `group relative flex items-center h-9 ${
+      isCollapsed ? 'justify-center px-2' : 'gap-2.5 px-2.5'
+    } text-[13px] rounded-lg transition-colors duration-150 select-none ${
       isActive
-        ? 'bg-brand-700 text-white font-semibold shadow-xs border border-brand-800 ring-1 ring-brand-700/20'
-        : 'bg-white border border-slate-200/90 text-slate-700 hover:bg-brand-50/70 hover:border-brand-200 hover:text-brand-900 shadow-2xs'
+        ? 'bg-white text-brand-800 font-semibold shadow-2xs ring-1 ring-sidebar-line'
+        : 'text-slate-600 font-medium hover:bg-sidebar-hover/80 hover:text-slate-900'
     }`
 
   const iconTileClass = (isActive: boolean) =>
-    `flex h-6 w-6 shrink-0 items-center justify-center rounded-lg transition-all ${
-      isActive
-        ? 'bg-white/20 border border-white/30 text-amber-300 shadow-2xs'
-        : 'bg-slate-100/90 border border-slate-200/80 text-slate-600 group-hover:bg-brand-100 group-hover:text-brand-800 group-hover:border-brand-200'
+    `flex h-4 w-4 shrink-0 items-center justify-center transition-colors ${
+      isActive ? 'text-brand-700' : 'text-slate-400 group-hover:text-slate-600'
     }`
 
   const subNavItemClass = ({ isActive }: { isActive: boolean }) =>
-    `group flex items-center gap-2 px-2.5 py-1.5 text-xs rounded-lg font-medium transition-all select-none ${
+    `group flex items-center h-8 gap-2.5 px-2.5 text-xs rounded-lg transition-colors select-none ${
       isActive
-        ? 'bg-brand-700 text-white font-semibold border border-brand-800 shadow-2xs'
-        : 'bg-white/80 border border-slate-200/80 text-slate-600 hover:bg-brand-50/80 hover:border-brand-200 hover:text-brand-900 shadow-2xs'
+        ? 'bg-white text-brand-800 font-semibold shadow-2xs ring-1 ring-sidebar-line'
+        : 'text-slate-600 font-medium hover:bg-sidebar-hover/80 hover:text-slate-900'
     }`
 
   const subIconTileClass = (isActive: boolean) =>
-    `flex h-5 w-5 shrink-0 items-center justify-center rounded-md transition-all ${
-      isActive
-        ? 'bg-white/20 text-amber-300'
-        : 'bg-slate-100/80 text-slate-500 group-hover:text-brand-700 group-hover:bg-brand-50'
+    `flex h-3.5 w-3.5 shrink-0 items-center justify-center transition-colors ${
+      isActive ? 'text-brand-700' : 'text-slate-400 group-hover:text-slate-600'
     }`
 
-  const accordionBtnClass = (isOpen: boolean, isActive: boolean) =>
-    `w-full flex items-center justify-between px-2.5 py-2 text-xs rounded-xl font-medium transition-all select-none ${
+  const accordionBtnClass = (_isOpen: boolean, isActive: boolean) =>
+    `w-full flex items-center justify-between h-9 px-2.5 text-[13px] rounded-lg transition-colors select-none ${
       isActive
-        ? 'bg-brand-50/90 border border-brand-300 text-brand-900 font-semibold shadow-2xs'
-        : isOpen
-        ? 'bg-white border border-slate-300/90 text-slate-900 font-semibold shadow-2xs'
-        : 'bg-white/85 border border-slate-200/80 text-slate-700 hover:bg-brand-50/60 hover:border-brand-200 hover:text-brand-900 shadow-2xs'
+        ? 'text-brand-800 font-semibold bg-brand-50/60'
+        : 'text-slate-700 font-medium hover:bg-sidebar-hover/80 hover:text-slate-900'
     }`
 
   const sectionHeadingClass =
-    'px-2.5 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 select-none'
+    'px-2.5 pt-2 pb-1 text-[11px] font-medium text-slate-400 select-none'
 
   return (
     <aside
@@ -175,27 +169,19 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, onToggleCollapse 
                       className={accordionBtnClass(salesOpen, isSalesActive)}
                     >
                       <div className="flex items-center gap-2.5">
-                        <span
-                          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border transition-all ${
-                            isSalesActive
-                              ? 'bg-brand-100 border-brand-300 text-brand-800'
-                              : 'bg-slate-100/90 border-slate-200/80 text-slate-600'
-                          }`}
-                        >
-                          <ShoppingBag className="w-3.5 h-3.5" />
+                        <span className={iconTileClass(isSalesActive)}>
+                          <ShoppingBag className="w-4 h-4" />
                         </span>
                         <span>Sales</span>
                       </div>
-                      <span className="flex h-5 w-5 items-center justify-center rounded bg-slate-100 text-slate-500">
-                        <ChevronDown
-                          className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                            salesOpen ? 'rotate-180' : ''
-                          }`}
-                        />
-                      </span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-150 ${
+                          salesOpen ? 'rotate-180' : ''
+                        }`}
+                      />
                     </button>
                     {salesOpen && (
-                      <div className="pl-3.5 pr-1 my-1.5 space-y-1 border-l-2 border-brand-200/70 ml-2.5">
+                      <div className="pl-2.5 my-1 space-y-0.5 border-l border-sidebar-line ml-4">
                         <NavLink to="/sales/pos" className={subNavItemClass}>
                           {({ isActive }) => (
                             <>
@@ -269,27 +255,19 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, onToggleCollapse 
                       className={accordionBtnClass(productsOpen, isProductsActive)}
                     >
                       <div className="flex items-center gap-2.5">
-                        <span
-                          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border transition-all ${
-                            isProductsActive
-                              ? 'bg-brand-100 border-brand-300 text-brand-800'
-                              : 'bg-slate-100/90 border-slate-200/80 text-slate-600'
-                          }`}
-                        >
-                          <Package className="w-3.5 h-3.5" />
+                        <span className={iconTileClass(isProductsActive)}>
+                          <Package className="w-4 h-4" />
                         </span>
                         <span>Products</span>
                       </div>
-                      <span className="flex h-5 w-5 items-center justify-center rounded bg-slate-100 text-slate-500">
-                        <ChevronDown
-                          className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                            productsOpen ? 'rotate-180' : ''
-                          }`}
-                        />
-                      </span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-150 ${
+                          productsOpen ? 'rotate-180' : ''
+                        }`}
+                      />
                     </button>
                     {productsOpen && (
-                      <div className="pl-3.5 pr-1 my-1.5 space-y-1 border-l-2 border-brand-200/70 ml-2.5">
+                      <div className="pl-2.5 my-1 space-y-0.5 border-l border-sidebar-line ml-4">
                         <NavLink to="/products" end className={subNavItemClass}>
                           {({ isActive }) => (
                             <>
@@ -344,27 +322,19 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, onToggleCollapse 
                       className={accordionBtnClass(inventoryOpen, isInventoryActive)}
                     >
                       <div className="flex items-center gap-2.5">
-                        <span
-                          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border transition-all ${
-                            isInventoryActive
-                              ? 'bg-brand-100 border-brand-300 text-brand-800'
-                              : 'bg-slate-100/90 border-slate-200/80 text-slate-600'
-                          }`}
-                        >
-                          <Warehouse className="w-3.5 h-3.5" />
+                        <span className={iconTileClass(isInventoryActive)}>
+                          <Warehouse className="w-4 h-4" />
                         </span>
                         <span>Inventory</span>
                       </div>
-                      <span className="flex h-5 w-5 items-center justify-center rounded bg-slate-100 text-slate-500">
-                        <ChevronDown
-                          className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                            inventoryOpen ? 'rotate-180' : ''
-                          }`}
-                        />
-                      </span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-150 ${
+                          inventoryOpen ? 'rotate-180' : ''
+                        }`}
+                      />
                     </button>
                     {inventoryOpen && (
-                      <div className="pl-3.5 pr-1 my-1.5 space-y-1 border-l-2 border-brand-200/70 ml-2.5">
+                      <div className="pl-2.5 my-1 space-y-0.5 border-l border-sidebar-line ml-4">
                         <NavLink to="/inventory" end className={subNavItemClass}>
                           {({ isActive }) => (
                             <>
@@ -482,13 +452,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, onToggleCollapse 
       {/* User Info & Collapse Footer */}
       <div className="p-2.5 border-t border-sidebar-line shrink-0 bg-sidebar">
         {!isCollapsed && user && (
-          <div className="flex items-center gap-2.5 px-2.5 py-2 mb-2 rounded-xl bg-white border border-slate-200/90 shadow-2xs">
-            <div className="w-7 h-7 rounded-lg bg-brand-100 border border-brand-200 text-brand-800 flex items-center justify-center text-xs font-bold shrink-0 shadow-2xs">
+          <div className="flex items-center gap-2.5 px-2 py-2 mb-1.5">
+            <div className="w-7 h-7 rounded-full bg-brand-100 text-brand-800 flex items-center justify-center text-xs font-semibold shrink-0">
               {user.name ? user.name.charAt(0).toUpperCase() : 'U'}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-bold text-slate-900 truncate leading-none">{user.name}</p>
-              <p className="text-[10px] text-brand-700 truncate leading-none mt-1 capitalize font-medium">
+              <p className="text-xs font-semibold text-slate-900 truncate leading-none">{user.name}</p>
+              <p className="text-[11px] text-slate-500 truncate leading-none mt-1 capitalize">
                 {user.role ? user.role.toLowerCase().replace('_', ' ') : 'Staff'}
               </p>
             </div>
@@ -498,18 +468,18 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, onToggleCollapse 
           type="button"
           onClick={onToggleCollapse}
           aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          className={`w-full flex items-center text-xs text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-100/90 border border-slate-200/90 rounded-xl transition-all shadow-2xs ${
-            isCollapsed ? 'justify-center p-2' : 'justify-between px-3 py-2'
+          className={`w-full flex items-center h-8 text-xs text-slate-500 hover:text-slate-900 hover:bg-sidebar-hover/80 rounded-lg transition-colors ${
+            isCollapsed ? 'justify-center px-2' : 'justify-between px-2.5'
           }`}
           title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
           {!isCollapsed ? (
             <>
-              <span className="text-[11px] font-medium text-slate-700">Collapse Sidebar</span>
-              <ChevronLeft className="w-4 h-4 text-slate-500" />
+              <span className="font-medium">Collapse</span>
+              <ChevronLeft className="w-4 h-4" />
             </>
           ) : (
-            <ChevronRight className="w-4 h-4 text-slate-500" />
+            <ChevronRight className="w-4 h-4" />
           )}
         </button>
       </div>

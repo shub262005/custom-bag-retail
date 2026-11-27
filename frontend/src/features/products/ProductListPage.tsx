@@ -90,7 +90,7 @@ export const ProductListPage: React.FC = () => {
     }
   }
 
-  const rawProducts = productsQuery.data || []
+  const rawProducts = useMemo(() => productsQuery.data ?? [], [productsQuery.data])
 
   // If searching on backend, but user also selected status filter, apply status filter in-memory on the search result
   const filteredProducts = useMemo(() => {
@@ -144,7 +144,7 @@ export const ProductListPage: React.FC = () => {
               setSearchInput(e.target.value)
               setCurrentPage(1)
             }}
-            className="w-full text-xs bg-white border border-slate-300 rounded-md pl-8 pr-8 py-2 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500 transition-colors"
+            className="w-full text-xs bg-white border border-slate-300 rounded-md pl-8 pr-8 py-2 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-500 transition-colors"
           />
           {searchInput && (
             <button
@@ -173,7 +173,7 @@ export const ProductListPage: React.FC = () => {
                 }}
                 className={`px-3 py-1.5 text-xs font-medium border rounded-l-md transition-colors ${
                   statusFilter === ''
-                    ? 'bg-blue-600 text-white border-blue-600'
+                    ? 'bg-brand-600 text-white border-brand-600'
                     : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
                 }`}
               >
@@ -187,7 +187,7 @@ export const ProductListPage: React.FC = () => {
                 }}
                 className={`px-3 py-1.5 text-xs font-medium border-t border-b transition-colors ${
                   statusFilter === 'ACTIVE'
-                    ? 'bg-blue-600 text-white border-blue-600'
+                    ? 'bg-brand-600 text-white border-brand-600'
                     : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
                 }`}
               >
@@ -201,7 +201,7 @@ export const ProductListPage: React.FC = () => {
                 }}
                 className={`px-3 py-1.5 text-xs font-medium border rounded-r-md transition-colors ${
                   statusFilter === 'INACTIVE'
-                    ? 'bg-blue-600 text-white border-blue-600'
+                    ? 'bg-brand-600 text-white border-brand-600'
                     : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
                 }`}
               >
