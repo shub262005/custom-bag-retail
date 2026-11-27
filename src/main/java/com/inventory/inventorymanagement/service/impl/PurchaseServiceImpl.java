@@ -541,6 +541,10 @@ public class PurchaseServiceImpl implements PurchaseService {
         Purchase purchase = purchaseRepository.findById(purchaseId)
                 .orElseThrow(() -> new ResourceNotFoundException("Purchase not found with id: " + purchaseId));
 
+        if (purchase.getStatus() == PurchaseStatus.CANCELLED) {
+            throw new IllegalArgumentException("Cannot delete payment from a cancelled purchase");
+        }
+
         PurchasePayment payment = purchase.getPayments().stream()
                 .filter(p -> p.getId().equals(paymentId))
                 .findFirst()

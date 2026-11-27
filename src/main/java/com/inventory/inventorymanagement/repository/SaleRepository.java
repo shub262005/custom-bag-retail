@@ -59,14 +59,14 @@ public interface SaleRepository extends JpaRepository<Sale, Long> {
     List<Object[]> getDateRangeSalesBreakdown(@Param("startDate") LocalDate startDate,
                                              @Param("endDate") LocalDate endDate);
 
-    @Query("SELECT p.paymentMethod, COUNT(s), COALESCE(SUM(s.grandTotal), 0) " +
+    @Query("SELECT p.paymentMethod, COUNT(s), COALESCE(SUM(p.amount), 0) " +
            "FROM Sale s " +
            "JOIN s.payment p " +
            "WHERE s.status = com.inventory.inventorymanagement.entity.SaleStatus.COMPLETED " +
            "  AND s.saleDate BETWEEN :startDate AND :endDate " +
            "  AND p.paymentMethod IS NOT NULL " +
            "GROUP BY p.paymentMethod " +
-           "ORDER BY SUM(s.grandTotal) DESC")
+           "ORDER BY SUM(p.amount) DESC")
     List<Object[]> getSalesByPaymentMethod(@Param("startDate") LocalDate startDate,
                                           @Param("endDate") LocalDate endDate);
 

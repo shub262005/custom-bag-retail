@@ -126,20 +126,27 @@ function SaleForm({ original }: { original?: SaleResponse }) {
     if (sending.current || !validate()) { setReview(false); return }
     sending.current = true
     setFields(undefined)
-    const data: any = {
+    const baseData = {
       saleDate: date,
       items: rows.map(r => ({ productId: r.productId, quantity: Number(r.quantity), sellingPrice: Number(r.price) })),
       paymentMethod: (isDueSale && numPaidNow === 0) ? undefined : (method || undefined),
       paymentDescription: description.trim() || undefined,
       ...(discountMode === 'PERCENTAGE' ? { discountPercentage: Number(discount) } : discountMode === 'FIXED' ? { discountAmount: Number(discount) } : {}),
-      ...(original ? { reducePaymentOnTotalDecrease: reduce } : {}),
-      isDueSale,
-      paidAmount: isDueSale ? numPaidNow : total,
-      customerId: (!isNewCustomer && selectedCustomerId) ? Number(selectedCustomerId) : undefined,
-      customerName: (isNewCustomer || !selectedCustomerId) ? (customerName.trim() || undefined) : undefined,
-      customerPhone: (isNewCustomer || !selectedCustomerId) ? (customerPhone.trim() || undefined) : undefined,
-      customerAddress: (isNewCustomer || !selectedCustomerId) ? (customerAddress.trim() || undefined) : undefined,
     }
+    const data = original
+      ? {
+          ...baseData,
+          reducePaymentOnTotalDecrease: reduce,
+        }
+      : {
+          ...baseData,
+          isDueSale,
+          paidAmount: isDueSale ? numPaidNow : total,
+          customerId: (!isNewCustomer && selectedCustomerId) ? Number(selectedCustomerId) : undefined,
+          customerName: (isNewCustomer || !selectedCustomerId) ? (customerName.trim() || undefined) : undefined,
+          customerPhone: (isNewCustomer || !selectedCustomerId) ? (customerPhone.trim() || undefined) : undefined,
+          customerAddress: (isNewCustomer || !selectedCustomerId) ? (customerAddress.trim() || undefined) : undefined,
+        }
     try {
       const sale = original ? await update.mutateAsync({ id: original.id, data }) : await create.mutateAsync(data)
       toast.success(`${sale.saleNumber} ${original ? 'updated' : 'completed'}.`)
@@ -187,7 +194,7 @@ function SaleForm({ original }: { original?: SaleResponse }) {
         <section className="p-4 bg-white border border-slate-200 rounded-lg space-y-3">
           <ProductScanner label={original ? `Edit sale ${original.saleNumber}` : 'Sales • POS checkout'} products={products} disabled={pending || review || catalogue.isPending || catalogue.isError} onProduct={add} />
           <Input label="Product search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Name, SKU or barcode" onKeyDown={e => { if (e.key === 'Enter') e.preventDefault() }} />
-          {results.isPending ? <SkeletonTable rows={3} cols={4} /> : results.isError ? <ErrorAlert message={getErrorMessage(results.error)} onRetry={() => results.refetch()} /> : !visible.length ? <EmptyState title="No active products found" description="Try another name, SKU or barcode." /> : <div className="max-h-64 overflow-auto"><Table><TableHeader><TableRow><TableHead>Product</TableHead><TableHead>Price / Stock</TableHead><TableHead>Add</TableHead></TableRow></TableHeader><TableBody>{visible.map(p => <TableRow key={p.id}><TableCell><div className="font-medium">{p.name}</div><div className="text-xs text-slate-500">{p.sku} • {p.barcode || 'No barcode'}</div></TableCell><TableCell>{formatINR(p.sellingPrice)}<div className={`text-xs ${p.stockQuantity <= p.minimumStock ? 'text-amber-700' : 'text-slate-500'}`}>{p.stockQuantity} in stock • {p.stockQuantity === 0 ? 'Out of stock' : p.stockQuantity <= p.minimumStock ? 'Low stock' : 'Available'}</div></TableCell><TableCell><Button type="button" size="sm" aria-label={`Add ${p.name}`} disabled={catalogue.isPending || catalogue.isError || p.stockQuantity === 0 || Number(rows.find(r => r.productId === p.id)?.quantity ?? 0) >= available(p.id)} onClick={() => add(p)}>Add</Button></TableCell></TableRow>)}</TableBody></Table></div>}
+          {results.isPending ? <SkeletonTable rows={3} cols={4} /> : results.isError ? <ErrorAlert message={getErrorMessage(results.error)} onRetry={() => results.refetch()} /> : !visible.length ? <EmptyState title="No active products found" description="Try another name, SKU or barcode." /> : <div className="max-h-64 overflow-auto"><Table><TableHeader><TableRow><TableHead>Product</TableHead><TableHead>Price / Stock</TableHead><TableHead>Add</TableHead></TableRow></TableHeader><TableBody>{visible.map(p => <TableRow key={p.id}><TableCell><div className="font-medium">{p.name}</div><div className="text-xs text-slate-500">{p.sku} • {p.barcode || 'No barcode'}</div></TableCell><TableCell>{formatINR(p.sellingPrice)}<div className={`text-xs ${p.stockQuantity <= p.minimumStock ? 'text-amber-700' : 'text-slate-500'}`}>{p.stockQuantity} in stock • {p.stockQuantity === 0 ? 'Out of stock' : p.stockQuantity <= p.minimumStock ? 'Low stock' : 'Available'}</div></TableCell><TableCell><Button type="button" size="sm" aria-label={`Add ${p.name}`} disabled={catalogue.isPending || catalogue.isError || available(p.id) <= 0 || Number(rows.find(r => r.productId === p.id)?.quantity ?? 0) >= available(p.id)} onClick={() => add(p)}>Add</Button></TableCell></TableRow>)}</TableBody></Table></div>}
         </section>
         <section className="bg-white border border-slate-200 rounded-lg overflow-hidden"><h2 className="font-semibold p-4 border-b border-slate-200">Sale items • {rows.length} products</h2>{!rows.length ? <EmptyState title="Your cart is empty" description="Search and add a product to begin." /> : <Table><TableHeader><TableRow>{['Product / SKU', 'Available', 'Quantity', 'Selling Price', 'Line Total', ''].map((h, i) => <TableHead key={i}>{h}</TableHead>)}</TableRow></TableHeader><TableBody>{rows.map(r => <TableRow key={r.productId}><TableCell><div className="font-medium">{r.name}</div><div className="text-xs text-slate-500">{r.sku}{products.find(p => p.id === r.productId)?.status === 'INACTIVE' ? ' • Inactive (existing item)' : ''}</div></TableCell><TableCell>{catalogue.isPending ? '...' : available(r.productId)}</TableCell><TableCell><Input className="min-w-20" aria-label={`Quantity for ${r.name}`} type="number" min="1" step="1" max={available(r.productId)} value={r.quantity} onChange={e => changeRow(r.productId, 'quantity', e.target.value)} error={Number(r.quantity) > available(r.productId) ? 'Exceeds stock' : undefined} /></TableCell><TableCell><Input className="min-w-24" aria-label={`Selling price for ${r.name}`} type="number" min="0" step="0.01" value={r.price} onChange={e => changeRow(r.productId, 'price', e.target.value)} /></TableCell><TableCell>{formatINR(roundMoney(Number(r.price) || 0) * (Number(r.quantity) || 0))}</TableCell><TableCell><Button type="button" variant="ghost" aria-label={`Remove ${r.name}`} onClick={() => setRows(prev => prev.filter(i => i.productId !== r.productId))}>Remove</Button></TableCell></TableRow>)}</TableBody></Table>}</section>
       </div>

@@ -500,6 +500,19 @@ class PurchaseServiceTest {
     }
 
     @Test
+    void deletePayment_CancelledPurchase_ThrowsException() {
+        Purchase cancelledPurchase = new Purchase(
+                1L, "PUR-2026-000001", activeSupplier, LocalDate.now(), null, null,
+                new BigDecimal("1000.00"), BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO,
+                BigDecimal.ZERO, new BigDecimal("1000.00"), PurchaseStatus.CANCELLED, null,
+                LocalDateTime.now(), LocalDateTime.now()
+        );
+        when(purchaseRepository.findById(1L)).thenReturn(Optional.of(cancelledPurchase));
+
+        assertThrows(IllegalArgumentException.class, () -> purchaseService.deletePayment(1L, 10L));
+    }
+
+    @Test
     void updatePayment_Success_RecalculatesPaymentStatus() {
         Purchase existingPurchase = new Purchase(
                 1L, "PUR-2026-000001", activeSupplier, LocalDate.now(), null, null,

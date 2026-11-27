@@ -120,12 +120,7 @@ public class CustomerServiceImpl implements CustomerService {
             String trimmedPhone = phone.trim();
             var existing = customerRepository.findByPhone(trimmedPhone);
             if (existing.isPresent()) {
-                Customer cust = existing.get();
-                if (name != null && !name.trim().isEmpty() && !cust.getName().equalsIgnoreCase(name.trim())) {
-                    cust.setName(name.trim());
-                    cust = customerRepository.save(cust);
-                }
-                return cust;
+                return existing.get();
             }
 
             if (name != null && !name.trim().isEmpty()) {
@@ -158,6 +153,15 @@ public class CustomerServiceImpl implements CustomerService {
         if (request.getSaleId() != null) {
             targetSale = saleRepository.findById(request.getSaleId())
                     .orElseThrow(() -> new ResourceNotFoundException("Sale not found with id: " + request.getSaleId()));
+            if (targetSale.getStatus() == SaleStatus.CANCELLED) {
+                throw new IllegalArgumentException("Cannot record repayment for a cancelled sale");
+            }
+            if (request.getCustomerId() != null && targetSale.getCustomer() != null
+                    && !targetSale.getCustomer().getId().equals(request.getCustomerId())) {
+                throw new IllegalArgumentException(
+                        "Sale " + targetSale.getSaleNumber() + " does not belong to customer id: " + request.getCustomerId()
+                );
+            }
             customer = targetSale.getCustomer();
             if (customer == null && request.getCustomerId() != null) {
                 customer = customerRepository.findById(request.getCustomerId()).orElse(null);
@@ -198,6 +202,15 @@ public class CustomerServiceImpl implements CustomerService {
                     .filter(s -> s.getStatus() == SaleStatus.COMPLETED && s.getDueAmount().compareTo(BigDecimal.ZERO) > 0)
                     .sorted((a, b) -> a.getSaleDate().compareTo(b.getSaleDate()))
                     .toList();
+
+            BigDecimal totalDue = customerDueSales.stream()
+                    .map(Sale::getDueAmount)
+                    .reduce(BigDecimal.ZERO, BigDecimal::add);
+            if (remainingToApply.compareTo(totalDue) > 0) {
+                throw new IllegalArgumentException(
+                        "Repayment amount (₹" + remainingToApply + ") cannot exceed total outstanding due (₹" + totalDue + ")"
+                );
+            }
 
             for (Sale sale : customerDueSales) {
                 if (remainingToApply.compareTo(BigDecimal.ZERO) <= 0) break;

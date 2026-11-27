@@ -372,13 +372,40 @@ public class SaleServiceImpl implements SaleService {
         }
 
         BigDecimal oldGrandTotal = sale.getGrandTotal() != null ? sale.getGrandTotal() : BigDecimal.ZERO;
-        if (newGrandTotal.compareTo(oldGrandTotal) > 0) {
-            payment.setAmount(newGrandTotal);
-        } else if (newGrandTotal.compareTo(oldGrandTotal) < 0) {
-            boolean reduce = request.getReducePaymentOnTotalDecrease() == null || request.getReducePaymentOnTotalDecrease();
-            if (reduce) {
+        boolean reduce = request.getReducePaymentOnTotalDecrease() == null || request.getReducePaymentOnTotalDecrease();
+        boolean isDueOrCredit = sale.getCustomer() != null && (
+                sale.getPaymentStatus() == PaymentStatus.UNPAID
+                        || sale.getPaymentStatus() == PaymentStatus.PARTIALLY_PAID
+                        || (sale.getDueAmount() != null && sale.getDueAmount().compareTo(BigDecimal.ZERO) > 0)
+        );
+
+        if (isDueOrCredit) {
+            BigDecimal currentPaid = sale.getPaidAmount() != null ? sale.getPaidAmount() : BigDecimal.ZERO;
+            if (newGrandTotal.compareTo(currentPaid) >= 0) {
+                BigDecimal newDue = newGrandTotal.subtract(currentPaid).setScale(2, RoundingMode.HALF_UP);
+                sale.setPaidAmount(currentPaid);
+                sale.setDueAmount(newDue);
+                sale.setPaymentStatus(newDue.compareTo(BigDecimal.ZERO) == 0
+                        ? PaymentStatus.PAID
+                        : (currentPaid.compareTo(BigDecimal.ZERO) == 0 ? PaymentStatus.UNPAID : PaymentStatus.PARTIALLY_PAID));
+            } else {
+                BigDecimal updatedPaid = reduce ? newGrandTotal : currentPaid;
+                sale.setPaidAmount(updatedPaid);
+                sale.setDueAmount(BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP));
+                sale.setPaymentStatus(PaymentStatus.PAID);
+                if (reduce && payment.getAmount() != null && payment.getAmount().compareTo(newGrandTotal) > 0) {
+                    payment.setAmount(newGrandTotal);
+                }
+            }
+        } else {
+            if (newGrandTotal.compareTo(oldGrandTotal) > 0) {
+                payment.setAmount(newGrandTotal);
+            } else if (newGrandTotal.compareTo(oldGrandTotal) < 0 && reduce) {
                 payment.setAmount(newGrandTotal);
             }
+            sale.setPaidAmount(payment.getAmount() != null ? payment.getAmount() : newGrandTotal);
+            sale.setDueAmount(BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP));
+            sale.setPaymentStatus(PaymentStatus.PAID);
         }
 
         if (request.getPaymentMethod() != null) {
@@ -474,6 +501,7 @@ public class SaleServiceImpl implements SaleService {
         }
 
         sale.setStatus(SaleStatus.CANCELLED);
+        sale.setDueAmount(BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP));
         sale.setCancellationReason(request.getReason());
         sale.setCancellationDescription(request.getDescription() != null ? request.getDescription().trim() : null);
         String actor = currentUserService.getActorIdentifier();

@@ -147,5 +147,66 @@ class CustomerServiceTest {
 
         assertThrows(IllegalArgumentException.class, () -> customerService.recordRepayment(req));
     }
+
+    @Test
+    void recordRepayment_CancelledSale_ThrowsException() {
+        Sale sale = new Sale();
+        sale.setId(10L);
+        sale.setStatus(SaleStatus.CANCELLED);
+        sale.setDueAmount(new BigDecimal("500.00"));
+        sale.setCustomer(sampleCustomer);
+        when(saleRepository.findById(10L)).thenReturn(Optional.of(sale));
+
+        CustomerRepaymentRequest req = new CustomerRepaymentRequest(1L, 10L, new BigDecimal("100.00"),
+                PaymentMethod.CASH, LocalDate.now(), null);
+
+        assertThrows(IllegalArgumentException.class, () -> customerService.recordRepayment(req));
+    }
+
+    @Test
+    void recordRepayment_CustomerMismatch_ThrowsException() {
+        Customer otherCustomer = new Customer(2L, "Other User", "9999999999", null, null, CustomerStatus.ACTIVE);
+        Sale sale = new Sale();
+        sale.setId(10L);
+        sale.setSaleNumber("SAL-2026-000010");
+        sale.setStatus(SaleStatus.COMPLETED);
+        sale.setDueAmount(new BigDecimal("500.00"));
+        sale.setCustomer(otherCustomer);
+        when(saleRepository.findById(10L)).thenReturn(Optional.of(sale));
+
+        CustomerRepaymentRequest req = new CustomerRepaymentRequest(1L, 10L, new BigDecimal("100.00"),
+                PaymentMethod.CASH, LocalDate.now(), null);
+
+        assertThrows(IllegalArgumentException.class, () -> customerService.recordRepayment(req));
+    }
+
+    @Test
+    void recordRepayment_FifoExceedsTotalDue_ThrowsException() {
+        Sale sale = new Sale();
+        sale.setId(10L);
+        sale.setStatus(SaleStatus.COMPLETED);
+        sale.setSaleDate(LocalDate.now());
+        sale.setDueAmount(new BigDecimal("300.00"));
+        sale.setCustomer(sampleCustomer);
+
+        when(customerRepository.findById(1L)).thenReturn(Optional.of(sampleCustomer));
+        when(saleRepository.findByCustomerId(1L)).thenReturn(List.of(sale));
+
+        CustomerRepaymentRequest req = new CustomerRepaymentRequest(1L, null, new BigDecimal("500.00"),
+                PaymentMethod.CASH, LocalDate.now(), null);
+
+        assertThrows(IllegalArgumentException.class, () -> customerService.recordRepayment(req));
+        verify(repaymentRepository, never()).save(any());
+    }
+
+    @Test
+    void getOrCreateCustomer_ExistingPhone_DoesNotOverwriteName() {
+        when(customerRepository.findByPhone("9876543210")).thenReturn(Optional.of(sampleCustomer));
+
+        Customer result = customerService.getOrCreateCustomer(null, "Typo Name", "9876543210", null, null);
+
+        assertEquals("Rahul Sharma", result.getName());
+        verify(customerRepository, never()).save(any());
+    }
 }
 

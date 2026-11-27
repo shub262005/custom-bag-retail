@@ -823,4 +823,59 @@ class SaleServiceTest {
         assertEquals(SaleAuditAction.SALE_CREATED, response.get(0).getActionType());
         assertEquals("Created sale", response.get(0).getDescription());
     }
+
+    @Test
+    void updateSale_DueSale_RecalculatesDueAmountAndPreservesPaidAmount() {
+        Customer customer = new Customer(1L, "Rahul", "9876543210", null, null, CustomerStatus.ACTIVE);
+        Sale existingSale = new Sale();
+        existingSale.setId(100L);
+        existingSale.setSaleNumber("SAL-2026-000100");
+        existingSale.setSaleDate(LocalDate.now());
+        existingSale.setStatus(SaleStatus.COMPLETED);
+        existingSale.setCustomer(customer);
+        existingSale.setGrandTotal(new BigDecimal("2000.00"));
+        existingSale.setSubtotal(new BigDecimal("2000.00"));
+        existingSale.setPaidAmount(new BigDecimal("500.00"));
+        existingSale.setDueAmount(new BigDecimal("1500.00"));
+        existingSale.setPaymentStatus(PaymentStatus.PARTIALLY_PAID);
+        existingSale.addItem(new SaleItem(activeProduct1, 2, new BigDecimal("1000.00"), new BigDecimal("2000.00")));
+        existingSale.setPayment(new SalePayment(new BigDecimal("500.00"), PaymentMethod.CASH, "Partial down payment"));
+
+        when(saleRepository.findById(100L)).thenReturn(Optional.of(existingSale));
+        when(productRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(activeProduct1));
+        when(saleRepository.save(any(Sale.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        SaleEditRequest request = new SaleEditRequest(
+                LocalDate.now(),
+                List.of(new SaleItemRequest(1L, 3, new BigDecimal("1000.00"))),
+                null, null, null, null, true
+        );
+
+        SaleResponse response = saleService.updateSale(100L, request);
+
+        assertEquals(new BigDecimal("3000.00"), response.getGrandTotal());
+        assertEquals(new BigDecimal("500.00"), response.getPaidAmount());
+        assertEquals(new BigDecimal("2500.00"), response.getDueAmount());
+        assertEquals(PaymentStatus.PARTIALLY_PAID, response.getPaymentStatus());
+        assertEquals(new BigDecimal("500.00"), response.getPayment().getAmount());
+    }
+
+    @Test
+    void cancelSale_ClearsDueAmount() {
+        Sale existingSale = new Sale();
+        existingSale.setId(100L);
+        existingSale.setSaleNumber("SAL-2026-000100");
+        existingSale.setStatus(SaleStatus.COMPLETED);
+        existingSale.setDueAmount(new BigDecimal("1500.00"));
+        existingSale.addItem(new SaleItem(activeProduct1, 2, new BigDecimal("1000.00"), new BigDecimal("2000.00")));
+
+        when(saleRepository.findById(100L)).thenReturn(Optional.of(existingSale));
+        when(productRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(activeProduct1));
+        when(saleRepository.save(any(Sale.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        SaleResponse response = saleService.cancelSale(100L, new SaleCancelRequest(CancellationReason.WRONG_SALE_ENTRY, "Mistake"));
+
+        assertEquals(SaleStatus.CANCELLED, response.getStatus());
+        assertEquals(new BigDecimal("0.00"), response.getDueAmount());
+    }
 }
